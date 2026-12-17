@@ -3,9 +3,10 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { images, values } from "@/lib/content";
 import { SiteImage } from "@/components/site-image";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/mission")({
-  head: () => ({ meta: [{ title: "Notre mission — CHRÉTIEN FOOT" }, { name: "description", content: "Foi, évangélisation, fraternité et formation de la jeunesse : découvrez la mission et les valeurs de CHRÉTIEN FOOT." }, { property: "og:title", content: "La mission de CHRÉTIEN FOOT" }, { property: "og:description", content: "Faire du football un instrument d’évangélisation, d’unité et de transformation sociale." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "Notre mission | CHRÉTIEN FOOT", description: "Découvrez la mission de CHRÉTIEN FOOT : évangélisation par le football, fraternité entre les églises, formation et accompagnement de la jeunesse.", path: "/mission", image: "/images/yakro-tour-launch.svg" }),
   component: MissionPage,
 });
 
