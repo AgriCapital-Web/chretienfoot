@@ -5,10 +5,11 @@ import { PageHero } from "@/components/page-hero";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { contact, images } from "@/lib/content";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ sujet: z.string().optional() }),
-  head: () => ({ meta: [{ title: "Contact — CHRÉTIEN FOOT à Yamoussoukro" }, { name: "description", content: "Contactez CHRÉTIEN FOOT pour rejoindre les activités, mobiliser une église ou proposer un partenariat." }, { property: "og:title", content: "Contactez CHRÉTIEN FOOT" }, { property: "og:description", content: "Parlons football, foi, jeunesse et engagement à Yamoussoukro." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "Contact CHRÉTIEN FOOT | Yamoussoukro, Côte d’Ivoire", description: "Contactez CHRÉTIEN FOOT pour rejoindre les activités, inscrire une équipe, mobiliser une église ou proposer un partenariat à Yamoussoukro.", path: "/contact", image: "/images/yakro-tour-launch.svg" }),
   component: ContactPage,
 });
 
