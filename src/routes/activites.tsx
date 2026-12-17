@@ -7,7 +7,7 @@ import { SiteImage } from "@/components/site-image";
 import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/activites")({
-  head: () => seoHead({ title: "Activités sportives et chrétiennes | CHRÉTIEN FOOT", description: "Tournois inter-églises, évangélisation, détection des talents, formation et actions de proximité : découvrez les activités de CHRÉTIEN FOOT en Côte d’Ivoire.", path: "/activites", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "Activités sportives et chrétiennes | CHRÉTIEN FOOT", description: "Tournois inter-églises, évangélisation, détection des talents, formation et actions de proximité : découvrez les activités de CHRÉTIEN FOOT en Côte d’Ivoire.", path: "/activites", image: "/images/og-chretien-foot.svg" }),
   component: ActivitiesPage,
 });
 
