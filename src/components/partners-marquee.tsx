@@ -15,8 +15,8 @@ function PartnerItems() {
             <img
               src={agriCapitalLogo}
               alt="AgriCapital"
-              width={240}
-              height={120}
+              width={320}
+              height={160}
               loading="lazy"
               decoding="async"
               className="partner-logo"
