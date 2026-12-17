@@ -9,7 +9,7 @@ import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ sujet: z.string().optional() }),
-  head: () => seoHead({ title: "Contact CHRÉTIEN FOOT | Yamoussoukro, Côte d’Ivoire", description: "Contactez CHRÉTIEN FOOT pour rejoindre les activités, inscrire une équipe, mobiliser une église ou proposer un partenariat à Yamoussoukro.", path: "/contact", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "Contact CHRÉTIEN FOOT | Yamoussoukro, Côte d’Ivoire", description: "Contactez CHRÉTIEN FOOT pour rejoindre les activités, inscrire une équipe, mobiliser une église ou proposer un partenariat à Yamoussoukro.", path: "/contact", image: "/images/og-chretien-foot.svg" }),
   component: ContactPage,
 });
 
