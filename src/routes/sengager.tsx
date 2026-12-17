@@ -3,9 +3,10 @@ import { ArrowUpRight, Church, HandHeart, ShieldCheck, Users } from "lucide-reac
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { images } from "@/lib/content";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/sengager")({
-  head: () => ({ meta: [{ title: "S’engager avec CHRÉTIEN FOOT" }, { name: "description", content: "Jeune, église, bénévole ou partenaire : trouvez votre place dans la vision CHRÉTIEN FOOT." }, { property: "og:title", content: "Devenez acteur de la vision CHRÉTIEN FOOT" }, { property: "og:description", content: "Ensemble, faisons du football un instrument de foi, de paix et d’unité." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "S’engager | Rejoindre CHRÉTIEN FOOT", description: "Jeunes, églises, bénévoles et partenaires : découvrez comment rejoindre les activités et contribuer à la mission de CHRÉTIEN FOOT.", path: "/sengager", image: "/images/yakro-tour-launch.svg" }),
   component: EngagePage,
 });
 
