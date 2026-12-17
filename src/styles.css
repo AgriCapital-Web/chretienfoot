@@ -105,7 +105,7 @@
 .partner-marquee-item { min-width: clamp(200px, 24vw, 280px); }
 .partners-marquee-compact .partner-marquee-item { min-width: clamp(200px, 24vw, 280px); }
 body { background: #fff; }
-.partners-marquee-compact .partner-marquee-item { min-width: clamp(170px, 20vw, 230px); height: 100px; }
+.partners-marquee-compact .partner-marquee-item { min-width: clamp(200px, 24vw, 280px); height: 124px; }
 .partners-marquee-compact .partner-logo { max-width: 260px; max-height: 124px; }
 .admin-grid { background-image: radial-gradient(oklch(0.95 0.02 95 / 9%) 1px, transparent 1px); background-size: 22px 22px; }
 
@@ -117,7 +117,7 @@ body { background: #fff; }
 main > section:not(.cinematic-grain) { padding-block: clamp(3rem, 5.5vw, 5rem); }
 main > section.bg-card { padding-block: clamp(3rem, 5.5vw, 5rem); }
 @media (min-width: 768px) { .section-shell { width: min(100% - 4rem, 80rem); } }
-@media (max-width: 640px) { .partner-marquee-item { min-width: 155px; height: 88px; } .partner-logo { max-width: 190px; max-height: 78px; } .partners-marquee-compact .partner-marquee-item { min-width: 150px; height: 82px; } }
+@media (max-width: 640px) { .partner-marquee-item { min-width: 155px; height: 88px; } .partner-logo { max-width: 210px; max-height: 88px; } .partners-marquee-compact .partner-marquee-item { min-width: 170px; height: 96px; } }
 @media (max-width: 420px) { .section-shell { width: min(100% - 1.5rem, 80rem); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
