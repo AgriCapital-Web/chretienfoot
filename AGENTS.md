@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Public routes use TanStack Start file routes, static ministry copy lives in `src/lib/content.ts`, and database reads use query options with server functions; this keeps public pages consistent and cacheable.
+- Editorial writes are server functions protected by Supabase Auth plus the `admin` role; the single username login resolves its private invitation email only on the server so the email is not exposed to visitors.
+- Reportage uploads stay in the private `reportages` bucket; signed URLs are issued only for published articles on public reads and for admins on protected reads, preserving draft privacy without public storage.

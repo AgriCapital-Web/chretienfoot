@@ -10,33 +10,297 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as ActivitesRouteImport } from './routes/activites'
+import { Route as ActualitesRouteImport } from './routes/actualites'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EvenementsRouteImport } from './routes/evenements'
+import { Route as MissionRouteImport } from './routes/mission'
+import { Route as PartenairesRouteImport } from './routes/partenaires'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SengagerRouteImport } from './routes/sengager'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ActualitesIndexRouteImport } from './routes/actualites.index'
+import { Route as ActualitesSlugRouteImport } from './routes/actualites.$slug'
+import { Route as AdminConnexionRouteImport } from './routes/admin/connexion'
+import { Route as AdminInstallationRouteImport } from './routes/admin/installation'
+import { Route as AdminInvitationRouteImport } from './routes/admin/invitation'
+import { Route as AdminMotDePasseOublieRouteImport } from './routes/admin/mot-de-passe-oublie'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminCompteRouteImport } from './routes/_authenticated/admin.compte'
+import { Route as AuthenticatedAdminEditionRouteImport } from './routes/_authenticated/admin.edition'
+import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivitesRoute = ActivitesRouteImport.update({
+  id: '/activites',
+  path: '/activites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualitesRoute = ActualitesRouteImport.update({
+  id: '/actualites',
+  path: '/actualites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvenementsRoute = EvenementsRouteImport.update({
+  id: '/evenements',
+  path: '/evenements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissionRoute = MissionRouteImport.update({
+  id: '/mission',
+  path: '/mission',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartenairesRoute = PartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SengagerRoute = SengagerRouteImport.update({
+  id: '/sengager',
+  path: '/sengager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const ActualitesIndexRoute = ActualitesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ActualitesRoute,
+} as any)
+const ActualitesSlugRoute = ActualitesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ActualitesRoute,
+} as any)
+const AdminConnexionRoute = AdminConnexionRouteImport.update({
+  id: '/admin/connexion',
+  path: '/admin/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInstallationRoute = AdminInstallationRouteImport.update({
+  id: '/admin/installation',
+  path: '/admin/installation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInvitationRoute = AdminInvitationRouteImport.update({
+  id: '/admin/invitation',
+  path: '/admin/invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMotDePasseOublieRoute = AdminMotDePasseOublieRouteImport.update({
+  id: '/admin/mot-de-passe-oublie',
+  path: '/admin/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminCompteRoute =
+  AuthenticatedAdminCompteRouteImport.update({
+    id: '/compte',
+    path: '/compte',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEditionRoute =
+  AuthenticatedAdminEditionRouteImport.update({
+    id: '/edition',
+    path: '/edition',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMessagesRoute =
+  AuthenticatedAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/activites': typeof ActivitesRoute
+  '/actualites': typeof ActualitesRouteWithChildren
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/evenements': typeof EvenementsRoute
+  '/mission': typeof MissionRoute
+  '/partenaires': typeof PartenairesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sengager': typeof SengagerRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/actualites/$slug': typeof ActualitesSlugRoute
+  '/admin/connexion': typeof AdminConnexionRoute
+  '/admin/installation': typeof AdminInstallationRoute
+  '/admin/invitation': typeof AdminInvitationRoute
+  '/admin/mot-de-passe-oublie': typeof AdminMotDePasseOublieRoute
+  '/actualites/': typeof ActualitesIndexRoute
+  '/admin/compte': typeof AuthenticatedAdminCompteRoute
+  '/admin/edition': typeof AuthenticatedAdminEditionRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/activites': typeof ActivitesRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/evenements': typeof EvenementsRoute
+  '/mission': typeof MissionRoute
+  '/partenaires': typeof PartenairesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sengager': typeof SengagerRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
+  '/admin/connexion': typeof AdminConnexionRoute
+  '/admin/installation': typeof AdminInstallationRoute
+  '/admin/invitation': typeof AdminInvitationRoute
+  '/admin/mot-de-passe-oublie': typeof AdminMotDePasseOublieRoute
+  '/actualites': typeof ActualitesIndexRoute
+  '/admin/compte': typeof AuthenticatedAdminCompteRoute
+  '/admin/edition': typeof AuthenticatedAdminEditionRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/activites': typeof ActivitesRoute
+  '/actualites': typeof ActualitesRouteWithChildren
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/evenements': typeof EvenementsRoute
+  '/mission': typeof MissionRoute
+  '/partenaires': typeof PartenairesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sengager': typeof SengagerRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/actualites/$slug': typeof ActualitesSlugRoute
+  '/admin/connexion': typeof AdminConnexionRoute
+  '/admin/installation': typeof AdminInstallationRoute
+  '/admin/invitation': typeof AdminInvitationRoute
+  '/admin/mot-de-passe-oublie': typeof AdminMotDePasseOublieRoute
+  '/actualites/': typeof ActualitesIndexRoute
+  '/_authenticated/admin/compte': typeof AuthenticatedAdminCompteRoute
+  '/_authenticated/admin/edition': typeof AuthenticatedAdminEditionRoute
+  '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/activites'
+    | '/actualites'
+    | '/confidentialite'
+    | '/contact'
+    | '/evenements'
+    | '/mission'
+    | '/partenaires'
+    | '/reset-password'
+    | '/sengager'
+    | '/admin'
+    | '/actualites/$slug'
+    | '/admin/connexion'
+    | '/admin/installation'
+    | '/admin/invitation'
+    | '/admin/mot-de-passe-oublie'
+    | '/actualites/'
+    | '/admin/compte'
+    | '/admin/edition'
+    | '/admin/messages'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/activites'
+    | '/confidentialite'
+    | '/contact'
+    | '/evenements'
+    | '/mission'
+    | '/partenaires'
+    | '/reset-password'
+    | '/sengager'
+    | '/actualites/$slug'
+    | '/admin/connexion'
+    | '/admin/installation'
+    | '/admin/invitation'
+    | '/admin/mot-de-passe-oublie'
+    | '/actualites'
+    | '/admin/compte'
+    | '/admin/edition'
+    | '/admin/messages'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/activites'
+    | '/actualites'
+    | '/confidentialite'
+    | '/contact'
+    | '/evenements'
+    | '/mission'
+    | '/partenaires'
+    | '/reset-password'
+    | '/sengager'
+    | '/_authenticated/admin'
+    | '/actualites/$slug'
+    | '/admin/connexion'
+    | '/admin/installation'
+    | '/admin/invitation'
+    | '/admin/mot-de-passe-oublie'
+    | '/actualites/'
+    | '/_authenticated/admin/compte'
+    | '/_authenticated/admin/edition'
+    | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  ActivitesRoute: typeof ActivitesRoute
+  ActualitesRoute: typeof ActualitesRouteWithChildren
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ContactRoute: typeof ContactRoute
+  EvenementsRoute: typeof EvenementsRoute
+  MissionRoute: typeof MissionRoute
+  PartenairesRoute: typeof PartenairesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SengagerRoute: typeof SengagerRoute
+  AdminConnexionRoute: typeof AdminConnexionRoute
+  AdminInstallationRoute: typeof AdminInstallationRoute
+  AdminInvitationRoute: typeof AdminInvitationRoute
+  AdminMotDePasseOublieRoute: typeof AdminMotDePasseOublieRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +312,215 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activites': {
+      id: '/activites'
+      path: '/activites'
+      fullPath: '/activites'
+      preLoaderRoute: typeof ActivitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualites': {
+      id: '/actualites'
+      path: '/actualites'
+      fullPath: '/actualites'
+      preLoaderRoute: typeof ActualitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evenements': {
+      id: '/evenements'
+      path: '/evenements'
+      fullPath: '/evenements'
+      preLoaderRoute: typeof EvenementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mission': {
+      id: '/mission'
+      path: '/mission'
+      fullPath: '/mission'
+      preLoaderRoute: typeof MissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partenaires': {
+      id: '/partenaires'
+      path: '/partenaires'
+      fullPath: '/partenaires'
+      preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sengager': {
+      id: '/sengager'
+      path: '/sengager'
+      fullPath: '/sengager'
+      preLoaderRoute: typeof SengagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/actualites/': {
+      id: '/actualites/'
+      path: '/'
+      fullPath: '/actualites/'
+      preLoaderRoute: typeof ActualitesIndexRouteImport
+      parentRoute: typeof ActualitesRoute
+    }
+    '/actualites/$slug': {
+      id: '/actualites/$slug'
+      path: '/$slug'
+      fullPath: '/actualites/$slug'
+      preLoaderRoute: typeof ActualitesSlugRouteImport
+      parentRoute: typeof ActualitesRoute
+    }
+    '/admin/connexion': {
+      id: '/admin/connexion'
+      path: '/admin/connexion'
+      fullPath: '/admin/connexion'
+      preLoaderRoute: typeof AdminConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/installation': {
+      id: '/admin/installation'
+      path: '/admin/installation'
+      fullPath: '/admin/installation'
+      preLoaderRoute: typeof AdminInstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/invitation': {
+      id: '/admin/invitation'
+      path: '/admin/invitation'
+      fullPath: '/admin/invitation'
+      preLoaderRoute: typeof AdminInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/mot-de-passe-oublie': {
+      id: '/admin/mot-de-passe-oublie'
+      path: '/admin/mot-de-passe-oublie'
+      fullPath: '/admin/mot-de-passe-oublie'
+      preLoaderRoute: typeof AdminMotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/compte': {
+      id: '/_authenticated/admin/compte'
+      path: '/compte'
+      fullPath: '/admin/compte'
+      preLoaderRoute: typeof AuthenticatedAdminCompteRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/edition': {
+      id: '/_authenticated/admin/edition'
+      path: '/edition'
+      fullPath: '/admin/edition'
+      preLoaderRoute: typeof AuthenticatedAdminEditionRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/messages': {
+      id: '/_authenticated/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminCompteRoute: typeof AuthenticatedAdminCompteRoute
+  AuthenticatedAdminEditionRoute: typeof AuthenticatedAdminEditionRoute
+  AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminCompteRoute: AuthenticatedAdminCompteRoute,
+  AuthenticatedAdminEditionRoute: AuthenticatedAdminEditionRoute,
+  AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
+interface ActualitesRouteChildren {
+  ActualitesSlugRoute: typeof ActualitesSlugRoute
+  ActualitesIndexRoute: typeof ActualitesIndexRoute
+}
+
+const ActualitesRouteChildren: ActualitesRouteChildren = {
+  ActualitesSlugRoute: ActualitesSlugRoute,
+  ActualitesIndexRoute: ActualitesIndexRoute,
+}
+
+const ActualitesRouteWithChildren = ActualitesRoute._addFileChildren(
+  ActualitesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  ActivitesRoute: ActivitesRoute,
+  ActualitesRoute: ActualitesRouteWithChildren,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ContactRoute: ContactRoute,
+  EvenementsRoute: EvenementsRoute,
+  MissionRoute: MissionRoute,
+  PartenairesRoute: PartenairesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SengagerRoute: SengagerRoute,
+  AdminConnexionRoute: AdminConnexionRoute,
+  AdminInstallationRoute: AdminInstallationRoute,
+  AdminInvitationRoute: AdminInvitationRoute,
+  AdminMotDePasseOublieRoute: AdminMotDePasseOublieRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

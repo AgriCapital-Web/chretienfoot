@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797546152177,
+      "tag": "0000_create_chretien_foot_platform",
+      "breakpoints": true
+    }
+  ]
+}
