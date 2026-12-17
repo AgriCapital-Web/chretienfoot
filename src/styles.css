@@ -96,7 +96,7 @@
 .partners-marquee:hover .partners-marquee-track { animation-play-state: paused; }
 .partners-marquee-group { display: flex; flex: none; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-inline: clamp(1rem, 3vw, 3rem); }
 .partner-marquee-item { display: flex; min-width: clamp(180px, 22vw, 260px); height: 116px; align-items: center; justify-content: center; }
- .partner-logo { max-width: 260px; max-height: 124px; width: auto; height: auto; object-fit: contain; border-radius: 0; mix-blend-mode: normal; transition: transform 450ms cubic-bezier(.2,.8,.2,1), filter 450ms ease; }
+ .partner-logo { max-width: 260px; max-height: 124px; width: auto; height: auto; object-fit: contain; border-radius: 0; mix-blend-mode: multiply; transition: transform 450ms cubic-bezier(.2,.8,.2,1), filter 450ms ease; }
 .partner-marquee-item:hover .partner-logo { transform: scale(1.14); filter: drop-shadow(0 8px 18px rgb(0 0 0 / 30%)); }
 .partner-wordmark { display: inline-flex; align-items: center; justify-content: center; min-height: 86px; padding: 0.8rem 1.4rem; font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1; text-align: center; text-transform: uppercase; transition: transform 450ms cubic-bezier(.2,.8,.2,1), color 450ms ease; }
 .partner-wordmark-miper { color: #0b347c; border: 1px solid rgb(244 198 47 / 55%); }
