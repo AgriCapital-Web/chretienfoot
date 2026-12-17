@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/confidentialite")({
-  head: () => ({ meta: [{ title: "Confidentialité — CHRÉTIEN FOOT" }, { name: "description", content: "Comment CHRÉTIEN FOOT utilise et protège les informations envoyées depuis le site." }, { property: "og:title", content: "Confidentialité — CHRÉTIEN FOOT" }, { property: "og:description", content: "Utilisation et protection des informations de contact." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => seoHead({ title: "Politique de confidentialité | CHRÉTIEN FOOT", description: "Consultez la politique de confidentialité de CHRÉTIEN FOOT : collecte, utilisation et protection des informations transmises depuis le site.", path: "/confidentialite", image: "/images/yakro-tour-launch.svg" }),
   component: PrivacyPage,
 });
 
