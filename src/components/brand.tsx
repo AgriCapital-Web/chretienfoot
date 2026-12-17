@@ -7,10 +7,10 @@ export function BrandSymbol({ className }: { className?: string }) {
     <img
       src={officialLogo}
       alt=""
-      width={72}
-      height={72}
+      width={88}
+      height={88}
       decoding="async"
-      className={cn("size-12 shrink-0 object-contain transition-transform duration-500 group-hover:scale-105", className)}
+      className={cn("size-14 shrink-0 object-contain transition-transform duration-500 group-hover:scale-105", className)}
       aria-hidden="true"
     />
   );
