@@ -13,7 +13,7 @@ import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publishedArticlesQuery),
-  head: () => seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse à Yamoussoukro", description: "Découvrez CHRÉTIEN FOOT, ses reportages, ses actions et sa mission d’évangélisation par le football. Une initiative pour rassembler et accompagner la jeunesse autour de Jésus-Christ.", path: "/", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse à Yamoussoukro", description: "Découvrez CHRÉTIEN FOOT, ses reportages, ses actions et sa mission d’évangélisation par le football. Une initiative pour rassembler et accompagner la jeunesse autour de Jésus-Christ.", path: "/", image: "/images/og-chretien-foot.svg" }),
   component: HomePage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
