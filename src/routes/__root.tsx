@@ -16,6 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useRouterState } from "@tanstack/react-router";
+import { seoHead } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -54,16 +55,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CHRÉTIEN FOOT — Le terrain de la destinée" },
-      { name: "description", content: "Évangélisation par le football à Yamoussoukro : foi, jeunesse, fraternité et excellence." },
-      { name: "author", content: "CHRÉTIEN FOOT" },
-      { name: "theme-color", content: "#101b2b" },
-      { property: "og:title", content: "CHRÉTIEN FOOT — Le terrain de la destinée" },
-      { property: "og:description", content: "Le football rassemble, Jésus transforme les vies." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#ffffff" },
+      ...seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse en Côte d’Ivoire", description: "CHRÉTIEN FOOT mobilise la jeunesse autour du football et de l’Évangile. Découvrez nos activités, actualités, événements et engagements à Yamoussoukro.", path: "/", image: "/images/yakro-tour-launch.svg" }).meta,
     ],
     links: [
+      ...seoHead({ title: "CHRÉTIEN FOOT", description: "Football, foi et jeunesse", path: "/" }).links,
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
