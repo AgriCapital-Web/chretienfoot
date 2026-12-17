@@ -9,6 +9,8 @@ describe("actualité de lancement du CHRÉTIEN FOOT TOUR", () => {
     expect(yakroLaunchArticle.body).toContain("1er février 2027");
     expect(yakroLaunchArticle.location).toContain("Seman");
     expect(yakroLaunchArticle.coverImage).toBe("/images/yakro-tour-launch.svg");
+    expect(yakroLaunchArticle.seoTitle).toContain("CHRÉTIEN FOOT TOUR");
+    expect(yakroLaunchArticle.ogImageUrl).toBe("/images/og-yakro-tour-2027.svg");
   });
 
   it("respecte les règles du formulaire d’édition", () => {
