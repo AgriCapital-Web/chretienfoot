@@ -4,9 +4,10 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { activities, images } from "@/lib/content";
 import { SiteImage } from "@/components/site-image";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/activites")({
-  head: () => ({ meta: [{ title: "Nos activités — CHRÉTIEN FOOT" }, { name: "description", content: "Tournois inter-églises, évangélisation, détection de talents, formation et actions sociales à Yamoussoukro." }, { property: "og:title", content: "Les activités de CHRÉTIEN FOOT" }, { property: "og:description", content: "Sur le terrain et au-delà : sport, foi, formation et solidarité." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "Activités sportives et chrétiennes | CHRÉTIEN FOOT", description: "Tournois inter-églises, évangélisation, détection des talents, formation et actions de proximité : découvrez les activités de CHRÉTIEN FOOT en Côte d’Ivoire.", path: "/activites", image: "/images/yakro-tour-launch.svg" }),
   component: ActivitiesPage,
 });
 
