@@ -15,6 +15,7 @@ export const contactInputSchema = z.object({
 export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((value) => contactInputSchema.parse(value))
   .handler(async ({ data }) => {
+    if (data.trap) return { ok: true };
     const id = crypto.randomUUID();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("contact_submissions").insert({
@@ -26,7 +27,6 @@ export const submitContact = createServerFn({ method: "POST" })
       message: data.message,
     });
     if (error) return { ok: false, message: "Votre message n’a pas pu être enregistré. Réessayez ou contactez-nous par téléphone." };
-    if (data.trap) return { ok: true };
     const result = await notifyOwner({
       subject: "Nouveau message — CHRÉTIEN FOOT",
       text: `Nom : ${data.name}\nE-mail : ${data.email}\nOrganisation : ${data.organisation || "Non renseignée"}\nSujet : ${data.subject}\n\n${data.message}`,
