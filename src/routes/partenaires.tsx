@@ -4,9 +4,10 @@ import { PageHero } from "@/components/page-hero";
 import { PartnersMarquee } from "@/components/partners-marquee";
 import { Reveal } from "@/components/reveal";
 import { images } from "@/lib/content";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/partenaires")({
-  head: () => ({ meta: [{ title: "Nos partenaires — CHRÉTIEN FOOT" }, { name: "description", content: "Églises, entreprises et institutions : découvrez les partenaires de la vision CHRÉTIEN FOOT." }, { property: "og:title", content: "Les partenaires de CHRÉTIEN FOOT" }, { property: "og:description", content: "Devenons ensemble les acteurs de cette vision pour la jeunesse." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "Partenaires | CHRÉTIEN FOOT", description: "Églises, entreprises et institutions : découvrez les partenaires de CHRÉTIEN FOOT et les possibilités de collaboration pour accompagner la jeunesse.", path: "/partenaires", image: "/images/yakro-tour-launch.svg" }),
   component: PartnersPage,
 });
 
