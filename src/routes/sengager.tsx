@@ -6,7 +6,7 @@ import { images } from "@/lib/content";
 import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/sengager")({
-  head: () => seoHead({ title: "S’engager | Rejoindre CHRÉTIEN FOOT", description: "Jeunes, églises, bénévoles et partenaires : découvrez comment rejoindre les activités et contribuer à la mission de CHRÉTIEN FOOT.", path: "/sengager", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "S’engager | Rejoindre CHRÉTIEN FOOT", description: "Jeunes, églises, bénévoles et partenaires : découvrez comment rejoindre les activités et contribuer à la mission de CHRÉTIEN FOOT.", path: "/sengager", image: "/images/og-chretien-foot.svg" }),
   component: EngagePage,
 });
 
