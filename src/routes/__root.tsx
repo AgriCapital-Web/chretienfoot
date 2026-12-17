@@ -56,7 +56,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#ffffff" },
-      ...seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse en Côte d’Ivoire", description: "CHRÉTIEN FOOT mobilise la jeunesse autour du football et de l’Évangile. Découvrez nos activités, actualités, événements et engagements à Yamoussoukro.", path: "/", image: "/images/og-yakro-tour-2027.svg" }).meta,
+      ...seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse en Côte d’Ivoire", description: "CHRÉTIEN FOOT mobilise la jeunesse autour du football et de l’Évangile. Découvrez nos activités, actualités, événements et engagements à Yamoussoukro.", path: "/", image: "/images/og-chretien-foot.svg" }).meta,
     ],
     links: [
       { rel: "stylesheet", href: appCss },
