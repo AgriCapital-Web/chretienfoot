@@ -7,7 +7,7 @@ import { images } from "@/lib/content";
 import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/evenements")({
-  head: () => seoHead({ title: "CHRÉTIEN FOOT TOUR 2027 | Lancement à Seman, Yamoussoukro", description: "Rendez-vous le 1er février 2027 à Seman, Yamoussoukro, pour le lancement du CHRÉTIEN FOOT TOUR : football, foi chrétienne, jeunesse et fraternité.", path: "/evenements", image: "/images/og-chretien-foot.svg" }),
+  head: () => seoHead({ title: "CHRÉTIEN FOOT TOUR 2027 | Lancement à Seman, Yamoussoukro", description: "Rendez-vous le 1er février 2027 à Seman, Yamoussoukro, pour le lancement du CHRÉTIEN FOOT TOUR : football, foi chrétienne, jeunesse et fraternité.", path: "/evenements", image: "/images/og-yakro-tour-2027.svg" }),
   component: EventsPage,
 });
 
