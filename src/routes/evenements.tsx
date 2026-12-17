@@ -4,9 +4,10 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { SiteImage } from "@/components/site-image";
 import { images } from "@/lib/content";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/evenements")({
-  head: () => ({ meta: [{ title: "CHRÉTIEN FOOT TOUR — Lancement à Seman, Yamoussoukro" }, { name: "description", content: "Le CHRÉTIEN FOOT TOUR démarre le 1er février 2027 à Seman, à Yamoussoukro. Football, foi et fraternité." }, { property: "og:title", content: "CHRÉTIEN FOOT YAKRO 2027" }, { property: "og:description", content: "Une génération, un terrain, une même espérance." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "CHRÉTIEN FOOT TOUR 2027 | Lancement à Seman, Yamoussoukro", description: "Rendez-vous le 1er février 2027 à Seman, Yamoussoukro, pour le lancement du CHRÉTIEN FOOT TOUR : football, foi chrétienne, jeunesse et fraternité.", path: "/evenements", image: "/images/yakro-tour-launch.svg" }),
   component: EventsPage,
 });
 
