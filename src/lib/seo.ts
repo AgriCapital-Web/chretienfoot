@@ -3,7 +3,7 @@ export const SITE_NAME = "CHRÉTIEN FOOT";
 
 export function absoluteUrl(value?: string | null) {
   if (!value) return `${SITE_URL}/images/og-chretien-foot.svg`;
-  try { return new URL(value, SITE_URL).toString(); } catch { return `${SITE_URL}/images/yakro-tour-launch.svg`; }
+  try { return new URL(value, SITE_URL).toString(); } catch { return `${SITE_URL}/images/og-chretien-foot.svg`; }
 }
 
 export function seoHead({
@@ -24,6 +24,8 @@ export function seoHead({
   const canonical = absoluteUrl(path);
   const ogImage = absoluteUrl(image);
   const cleanDescription = description.trim().slice(0, 160);
+  const imagePath = ogImage.split("?")[0].toLowerCase();
+  const imageType = imagePath.endsWith(".png") ? "image/png" : imagePath.endsWith(".jpg") || imagePath.endsWith(".jpeg") ? "image/jpeg" : imagePath.endsWith(".webp") ? "image/webp" : "image/svg+xml";
   return {
     meta: [
       { title },
@@ -39,9 +41,7 @@ export function seoHead({
       { property: "og:image", content: ogImage },
       { property: "og:image:secure_url", content: ogImage },
       { property: "og:image:alt", content: title },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:type", content: "image/svg+xml" },
+      { property: "og:image:type", content: imageType },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: cleanDescription },
