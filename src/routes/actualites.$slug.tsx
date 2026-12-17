@@ -8,6 +8,7 @@ import { RouteError, RouteNotFound } from "@/components/route-state";
 import { SiteImage } from "@/components/site-image";
 import { publishedArticleQuery, publishedArticlesQuery } from "@/lib/queries";
 import { formatArticleDate, readingTime } from "@/lib/articles";
+import { articleSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/actualites/$slug")({
   loader: async ({ context, params }) => {
@@ -16,15 +17,7 @@ export const Route = createFileRoute("/actualites/$slug")({
     await context.queryClient.ensureQueryData(publishedArticlesQuery);
     return article;
   },
-  head: ({ loaderData }) => ({ meta: [
-    { title: loaderData ? `${loaderData.title} — CHRÉTIEN FOOT` : "Reportage — CHRÉTIEN FOOT" },
-    { name: "description", content: loaderData?.excerpt ?? "Reportage CHRÉTIEN FOOT." },
-    { property: "og:title", content: loaderData?.title ?? "Reportage CHRÉTIEN FOOT" },
-    { property: "og:description", content: loaderData?.excerpt ?? "Reportage CHRÉTIEN FOOT." },
-    { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" },
-    ...(loaderData?.coverImage.startsWith("https://") ? [{ property: "og:image", content: loaderData.coverImage }, { name: "twitter:image", content: loaderData.coverImage }] : []),
-    ...(loaderData ? [] : [{ name: "robots", content: "noindex" }]),
-  ] }),
+  head: ({ loaderData }) => loaderData ? articleSeo(loaderData) : { meta: [{ title: "Reportage introuvable | CHRÉTIEN FOOT" }, { name: "robots", content: "noindex, nofollow" }] },
   component: ArticlePage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
