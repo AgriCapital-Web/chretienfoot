@@ -13,6 +13,8 @@ export function seoHead({
   image,
   type = "website",
   noindex = false,
+  publishedAt,
+  authorName,
 }: {
   title: string;
   description: string;
@@ -20,6 +22,8 @@ export function seoHead({
   image?: string | null;
   type?: "website" | "article";
   noindex?: boolean;
+  publishedAt?: string | null;
+  authorName?: string;
 }) {
   const canonical = absoluteUrl(path);
   const ogImage = absoluteUrl(image);
@@ -49,7 +53,7 @@ export function seoHead({
       { name: "twitter:image:alt", content: title },
     ],
     links: [{ rel: "canonical", href: canonical }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": type === "article" ? "NewsArticle" : "WebPage", name: title, headline: type === "article" ? title : undefined, description: cleanDescription, url: canonical, image: ogImage, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } }) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": type === "article" ? "NewsArticle" : "WebPage", name: title, headline: type === "article" ? title : undefined, description: cleanDescription, url: canonical, mainEntityOfPage: canonical, image: ogImage, datePublished: publishedAt || undefined, dateModified: publishedAt || undefined, author: type === "article" ? { "@type": "Organization", name: authorName || SITE_NAME } : undefined, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } }) }],
   };
 }
 
@@ -61,6 +65,8 @@ export function articleSeo(article: {
   seoTitle?: string | null;
   seoDescription?: string | null;
   ogImageUrl?: string | null;
+  publishedAt?: string | null;
+  authorName?: string;
 }) {
   return seoHead({
     title: article.seoTitle?.trim() || `${article.title} | CHRÉTIEN FOOT`,
@@ -68,5 +74,7 @@ export function articleSeo(article: {
     path: `/actualites/${article.slug}`,
     image: article.ogImageUrl || article.coverImage,
     type: "article",
+    publishedAt: article.publishedAt,
+    authorName: article.authorName,
   });
 }
