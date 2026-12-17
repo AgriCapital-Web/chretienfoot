@@ -3,7 +3,14 @@ import { getAdminArticle, getAdminArticles, getPublishedArticle, getPublishedArt
 
 export const publishedArticlesQuery = queryOptions({
   queryKey: ["articles", "published"],
-  queryFn: () => getPublishedArticles(),
+  queryFn: async () => {
+    try {
+      return await getPublishedArticles();
+    } catch (error) {
+      console.error("Impossible de charger les reportages publiés :", error);
+      return [];
+    }
+  },
   staleTime: 60_000,
 });
 
