@@ -24,7 +24,7 @@ export function CinematicHero() {
   return (
     <section className="cinematic-grain relative isolate min-h-[100svh] overflow-hidden">
       <img src={images.hero} alt="Jeunes footballeurs à Yamoussoukro" width={1536} height={864} fetchPriority="high" className="slow-zoom absolute inset-0 -z-30 size-full object-cover object-center" />
-      <video ref={videoRef} muted loop playsInline preload="auto" poster={images.hero} onCanPlay={() => setVideoReady(true)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className={`absolute inset-0 -z-30 size-full object-cover transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"}`} aria-label="Présentation animée de CHRÉTIEN FOOT"><source src={openingVideo.url} type="video/mp4" /></video>
+      <video ref={videoRef} muted loop playsInline preload="metadata" poster={images.hero} onCanPlay={() => setVideoReady(true)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className={`absolute inset-0 -z-30 size-full object-cover transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"}`} aria-label="Présentation animée de CHRÉTIEN FOOT"><source src={openingVideo.url} type="video/mp4" /></video>
       <div className="absolute inset-0 -z-20 bg-linear-to-r from-background via-background/65 to-background/10" />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-transparent to-background/45" />
       <div className="section-shell flex min-h-[100svh] flex-col justify-end pb-12 pt-32 md:pb-16">
