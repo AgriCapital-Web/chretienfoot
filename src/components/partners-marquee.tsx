@@ -1,4 +1,4 @@
-import agriCapitalLogo from "@/assets/Logo  AgriCapital -V2 _.jpg";
+import agriCapitalLogo from "@/assets/Logo  AgriCapital -V2-.png";
 
 const partners = [
   { name: "MIPER", kind: "wordmark" },
@@ -15,8 +15,8 @@ function PartnerItems() {
             <img
               src={agriCapitalLogo}
               alt="AgriCapital"
-              width={320}
-              height={160}
+              width={1893}
+              height={1383}
               loading="lazy"
               decoding="async"
               className="partner-logo"
