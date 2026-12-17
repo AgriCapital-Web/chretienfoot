@@ -8,12 +8,13 @@ import { Reveal } from "@/components/reveal";
 import { RouteError, RouteNotFound } from "@/components/route-state";
 import { publishedArticlesQuery } from "@/lib/queries";
 import { images } from "@/lib/content";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/actualites/")({
   validateSearch: z.object({ q: z.string().optional(), categorie: z.string().optional() }),
   loaderDeps: ({ search }) => ({ q: search.q, categorie: search.categorie }),
   loader: ({ context }) => context.queryClient.ensureQueryData(publishedArticlesQuery),
-  head: () => ({ meta: [{ title: "Actualités & reportages — CHRÉTIEN FOOT" }, { name: "description", content: "Suivez les reportages, rencontres, actions et temps forts de CHRÉTIEN FOOT à Yamoussoukro." }, { property: "og:title", content: "Les reportages de CHRÉTIEN FOOT" }, { property: "og:description", content: "Des histoires de foi, de jeunesse et de fraternité, sur le terrain et au-delà." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => seoHead({ title: "Actualités CHRÉTIEN FOOT | Reportages, événements et témoignages", description: "Retrouvez les actualités de CHRÉTIEN FOOT : événements, reportages, rencontres sportives, témoignages et actions auprès de la jeunesse en Côte d’Ivoire.", path: "/actualites", image: "/images/yakro-tour-launch.svg" }),
   component: NewsPage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
