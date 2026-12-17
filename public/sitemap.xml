@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://chretienfoot.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/mission</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/activites</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/actualites</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/actualites/lancement-chretien-foot-tour-yamoussoukro-seman-2027</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/evenements</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/partenaires</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/sengager</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/contact</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://chretienfoot.vercel.app/confidentialite</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>
