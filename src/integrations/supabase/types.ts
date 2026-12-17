@@ -100,6 +100,9 @@ export type Database = {
           location: string
           published_at: string | null
           slug: string
+          seo_title: string | null
+          seo_description: string | null
+          og_image_url: string | null
           status: Database["public"]["Enums"]["article_status"]
           title: string
           updated_at: string
