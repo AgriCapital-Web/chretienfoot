@@ -6,7 +6,7 @@ import { SiteImage } from "@/components/site-image";
 import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/mission")({
-  head: () => seoHead({ title: "Notre mission | CHRÉTIEN FOOT", description: "Découvrez la mission de CHRÉTIEN FOOT : évangélisation par le football, fraternité entre les églises, formation et accompagnement de la jeunesse.", path: "/mission", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "Notre mission | CHRÉTIEN FOOT", description: "Découvrez la mission de CHRÉTIEN FOOT : évangélisation par le football, fraternité entre les églises, formation et accompagnement de la jeunesse.", path: "/mission", image: "/images/og-chretien-foot.svg" }),
   component: MissionPage,
 });
 
