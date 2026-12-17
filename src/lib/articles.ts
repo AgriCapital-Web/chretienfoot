@@ -22,6 +22,9 @@ export type Article = {
   coverImageUrl: string | null;
   coverImagePath: string | null;
   coverAlt: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  ogImageUrl: string | null;
   status: "draft" | "published";
   isFeatured: boolean;
   publishedAt: string | null;
@@ -51,6 +54,9 @@ export const articleInputSchema = z.object({
   coverImageUrl: z.string().max(2048).nullable(),
   coverImagePath: z.string().max(1024).nullable(),
   coverAlt: z.string().trim().min(5).max(180),
+  seoTitle: z.string().trim().max(70).nullable(),
+  seoDescription: z.string().trim().max(160).nullable(),
+  ogImageUrl: z.string().trim().max(2048).nullable(),
   status: z.enum(["draft", "published"]),
   isFeatured: z.boolean(),
   publishedAt: z.string().datetime().nullable(),
