@@ -14,7 +14,7 @@ export const Route = createFileRoute("/actualites/")({
   validateSearch: z.object({ q: z.string().optional(), categorie: z.string().optional() }),
   loaderDeps: ({ search }) => ({ q: search.q, categorie: search.categorie }),
   loader: ({ context }) => context.queryClient.ensureQueryData(publishedArticlesQuery),
-  head: () => seoHead({ title: "Actualités CHRÉTIEN FOOT | Reportages, événements et témoignages", description: "Retrouvez les actualités de CHRÉTIEN FOOT : événements, reportages, rencontres sportives, témoignages et actions auprès de la jeunesse en Côte d’Ivoire.", path: "/actualites", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "Actualités CHRÉTIEN FOOT | Reportages, événements et témoignages", description: "Retrouvez les actualités de CHRÉTIEN FOOT : événements, reportages, rencontres sportives, témoignages et actions auprès de la jeunesse en Côte d’Ivoire.", path: "/actualites", image: "/images/og-chretien-foot.svg" }),
   component: NewsPage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
