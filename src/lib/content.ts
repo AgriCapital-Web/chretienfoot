@@ -3,15 +3,15 @@ import fraternityImage from "@/assets/fraternite-priere.jpg.asset.json";
 import talentsImage from "@/assets/detection-talents.jpg.asset.json";
 import youthImage from "@/assets/actions-jeunesse.jpg.asset.json";
 import posterImage from "@/assets/affiche-yakro-2027.png.asset.json";
-import officialLogo from "@/assets/logo-officiel.png.asset.json";
+import officialLogo from "@/assets/Logo Chrétien Foot.png";
 
 export const images = {
   hero: heroImage.url,
   fraternity: fraternityImage.url,
   talents: talentsImage.url,
   youth: youthImage.url,
-  poster: posterImage.url,
-  officialLogo: officialLogo.url,
+  poster: "/images/yakro-tour-launch.svg",
+  officialLogo,
 };
 
 export const navigation = [
