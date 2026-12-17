@@ -7,7 +7,7 @@ import { images } from "@/lib/content";
 import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/partenaires")({
-  head: () => seoHead({ title: "Partenaires | CHRÉTIEN FOOT", description: "Églises, entreprises et institutions : découvrez les partenaires de CHRÉTIEN FOOT et les possibilités de collaboration pour accompagner la jeunesse.", path: "/partenaires", image: "/images/yakro-tour-launch.svg" }),
+  head: () => seoHead({ title: "Partenaires | CHRÉTIEN FOOT", description: "Églises, entreprises et institutions : découvrez les partenaires de CHRÉTIEN FOOT et les possibilités de collaboration pour accompagner la jeunesse.", path: "/partenaires", image: "/images/og-chretien-foot.svg" }),
   component: PartnersPage,
 });
 
