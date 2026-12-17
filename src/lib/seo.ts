@@ -2,7 +2,7 @@ export const SITE_URL = "https://chretienfoot.vercel.app";
 export const SITE_NAME = "CHRÉTIEN FOOT";
 
 export function absoluteUrl(value?: string | null) {
-  if (!value) return `${SITE_URL}/images/yakro-tour-launch.svg`;
+  if (!value) return `${SITE_URL}/images/og-chretien-foot.svg`;
   try { return new URL(value, SITE_URL).toString(); } catch { return `${SITE_URL}/images/yakro-tour-launch.svg`; }
 }
 
@@ -39,6 +39,8 @@ export function seoHead({
       { property: "og:image", content: ogImage },
       { property: "og:image:secure_url", content: ogImage },
       { property: "og:image:alt", content: title },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/svg+xml" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
@@ -47,6 +49,7 @@ export function seoHead({
       { name: "twitter:image:alt", content: title },
     ],
     links: [{ rel: "canonical", href: canonical }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": type === "article" ? "NewsArticle" : "WebPage", name: title, headline: type === "article" ? title : undefined, description: cleanDescription, url: canonical, image: ogImage, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } }) }],
   };
 }
 
