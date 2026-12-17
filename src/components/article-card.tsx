@@ -2,12 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { formatArticleDate, readingTime, type Article } from "@/lib/articles";
 import { cn } from "@/lib/utils";
+import { SiteImage } from "./site-image";
 
 export function ArticleCard({ article, featured = false }: { article: Article; featured?: boolean }) {
   return (
     <article className={cn("group", featured && "md:grid md:grid-cols-[1.45fr_1fr] md:items-center md:gap-12")}>
       <Link to="/actualites/$slug" params={{ slug: article.slug }} className={cn("relative block overflow-hidden bg-muted", featured ? "aspect-[16/10]" : "aspect-[4/3]")}>
-        <img src={article.coverImage} alt={article.coverAlt} width={900} height={650} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <SiteImage src={article.coverImage} alt={article.coverAlt} width={900} height={650} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-linear-to-t from-background/65 to-transparent" />
         <span className="absolute left-4 top-4 bg-primary px-3 py-2 text-[0.62rem] font-extrabold uppercase tracking-widest text-primary-foreground">{article.category}</span>
       </Link>
