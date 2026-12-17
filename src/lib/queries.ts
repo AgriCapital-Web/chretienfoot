@@ -16,7 +16,14 @@ export const publishedArticlesQuery = queryOptions({
 
 export const publishedArticleQuery = (slug: string) => queryOptions({
   queryKey: ["articles", "published", slug],
-  queryFn: () => getPublishedArticle({ data: { slug } }),
+  queryFn: async () => {
+    try {
+      return await getPublishedArticle({ data: { slug } });
+    } catch (error) {
+      console.error("Impossible de charger ce reportage :", error);
+      return null;
+    }
+  },
   staleTime: 60_000,
 });
 
