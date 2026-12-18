@@ -1,12 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { articleInputSchema } from "./articles";
-import { deleteReportageObjects } from "./storage.server";
+import { createNeonServerClient } from "@/integrations/supabase/client.server";
 
-type Client = SupabaseClient<Database>;
+type Client = ReturnType<typeof createNeonServerClient>;
 
 async function assertAdmin(client: Client, userId: string) {
   const { data, error } = await client.rpc("has_role", { _user_id: userId, _role: "admin" });
@@ -135,6 +134,7 @@ export const saveArticle = createServerFn({ method: "POST" })
       const retained = new Set([data.coverImagePath, ...data.images.map((image) => image.imagePath)].filter((path): path is string => Boolean(path)));
       const obsolete = [previous.data.cover_image_path, ...previous.data.article_images.map((image) => image.image_path)]
         .filter((path): path is string => Boolean(path) && !retained.has(path as string));
+      const { deleteReportageObjects } = await import("./storage.server");
       await deleteReportageObjects(obsolete);
     }
     return { id: articleId, slug: result.data.slug };
@@ -154,6 +154,7 @@ export const deleteArticle = createServerFn({ method: "POST" })
     if (error) throw new Error("L’article n’a pas pu être supprimé");
     const paths = [article.cover_image_path, ...article.article_images.map((image) => image.image_path)]
       .filter((path): path is string => Boolean(path));
+    const { deleteReportageObjects } = await import("./storage.server");
     await deleteReportageObjects(paths);
     return { ok: true };
   });
