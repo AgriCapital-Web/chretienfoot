@@ -1,14 +1,20 @@
-import heroImage from "@/assets/hero-football.jpg.asset.json";
-import fraternityImage from "@/assets/fraternite-priere.jpg.asset.json";
-import talentsImage from "@/assets/detection-talents.jpg.asset.json";
-import youthImage from "@/assets/actions-jeunesse.jpg.asset.json";
+import fieldPhoto1 from "@/assets/1797551020332.jpg";
+import fieldPhoto2 from "@/assets/1797551026078.jpg";
+import fieldPhoto3 from "@/assets/1797551032678.jpg";
+import fieldPhoto4 from "@/assets/1797551038487.jpg";
+import fieldPhoto5 from "@/assets/1797551131382.jpg";
+import fieldPhoto6 from "@/assets/1797551141347.jpg";
+import fieldPhoto7 from "@/assets/1797551148787.jpg";
 import officialLogo from "@/assets/Logo Chrétien Foot.png";
 
 export const images = {
-  hero: heroImage.url,
-  fraternity: fraternityImage.url,
-  talents: talentsImage.url,
-  youth: youthImage.url,
+  hero: fieldPhoto1,
+  fraternity: fieldPhoto2,
+  talents: fieldPhoto3,
+  youth: fieldPhoto4,
+  community: fieldPhoto5,
+  conference: fieldPhoto6,
+  mission: fieldPhoto7,
   poster: "/images/yakro-tour-launch.svg",
   officialLogo,
 };
@@ -35,8 +41,8 @@ export const activities = [
   { number: "02", title: "Évangélisation & prière", text: "Des temps de Parole, de prière et de témoignage pour découvrir ou approfondir une relation avec Jésus-Christ.", image: images.fraternity },
   { number: "03", title: "Détection des talents", text: "Un accompagnement sportif exigeant qui développe aussi la discipline, la confiance et l’esprit d’équipe.", image: images.talents },
   { number: "04", title: "Formation de la jeunesse", text: "Culture biblique, entrepreneuriat, emploi, agriculture et initiation aux nouvelles compétences.", image: images.youth },
-  { number: "05", title: "Actions sociales", text: "Des initiatives solidaires avec la Fondation Chrétien Vie et les opérations Ville Propre.", image: images.youth },
-  { number: "06", title: "Conférences & rencontres", text: "Des espaces d’écoute et de transmission pour préparer l’avenir et encourager l’engagement.", image: images.fraternity },
+  { number: "05", title: "Actions sociales", text: "Des initiatives solidaires avec la Fondation Chrétien Vie et les opérations Ville Propre.", image: images.community },
+  { number: "06", title: "Conférences & rencontres", text: "Des espaces d’écoute et de transmission pour préparer l’avenir et encourager l’engagement.", image: images.conference },
 ] as const;
 
 export const contact = {
