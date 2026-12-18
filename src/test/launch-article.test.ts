@@ -10,7 +10,7 @@ describe("actualité de lancement du CHRÉTIEN FOOT TOUR", () => {
     expect(yakroLaunchArticle.location).toContain("Seman");
     expect(yakroLaunchArticle.coverImage).toBe("/images/yakro-tour-launch.svg");
     expect(yakroLaunchArticle.seoTitle).toContain("CHRÉTIEN FOOT TOUR");
-    expect(yakroLaunchArticle.ogImageUrl).toBe("/images/og-yakro-tour-2027.svg");
+    expect(yakroLaunchArticle.ogImageUrl).toBe("/images/yakro-tour-launch.svg");
   });
 
   it("respecte les règles du formulaire d’édition", () => {
