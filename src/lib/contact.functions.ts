@@ -17,8 +17,8 @@ export const submitContact = createServerFn({ method: "POST" })
     if (data.trap) return { ok: true };
     const id = crypto.randomUUID();
     const { createPublicClient } = await import("@/integrations/supabase/client.server");
-    const supabaseAdmin = createPublicClient();
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
+    const client = createPublicClient();
+    const { error } = await client.from("contact_submissions").insert({
       id,
       name: data.name,
       email: data.email,
