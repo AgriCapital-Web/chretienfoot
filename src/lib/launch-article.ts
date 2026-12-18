@@ -1,5 +1,6 @@
 import type { Article } from "./articles";
 import { launchGallery } from "./article-media";
+import launchCover from "@/assets/1797551020332.jpg";
 
 export const yakroLaunchArticle: Article = {
   id: "10000000-0000-4000-8000-000000000004",
@@ -20,13 +21,13 @@ CHRÉTIEN FOOT TOUR. Le football rassemble. Jésus transforme les vies.`,
   category: "Événement",
   location: "Seman, Yamoussoukro, Côte d’Ivoire",
   authorName: "Équipe CHRÉTIEN FOOT",
-  coverImage: "/images/yakro-tour-launch.svg",
-  coverImageUrl: "/images/yakro-tour-launch.svg",
+  coverImage: launchCover,
+  coverImageUrl: launchCover,
   coverImagePath: null,
-  coverAlt: "Visuel officiel du lancement du CHRÉTIEN FOOT TOUR à Seman le 1er février 2027",
+  coverAlt: "Photographie réelle de la rencontre de lancement CHRÉTIEN FOOT",
   seoTitle: "CHRÉTIEN FOOT TOUR : lancement à Seman | 1er février 2027",
   seoDescription: "Le CHRÉTIEN FOOT TOUR démarre le 1er février 2027 à Seman, Yamoussoukro : football, évangélisation, prière, Bible et jeunesse.",
-  ogImageUrl: "/images/yakro-tour-launch.svg",
+  ogImageUrl: launchCover,
   status: "published",
   isFeatured: true,
   publishedAt: "2026-12-17T09:00:00.000Z",
