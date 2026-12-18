@@ -9,6 +9,10 @@ export function createNeonServerClient(accessToken?: string) {
     auth: {
       url: authUrl,
       allowAnonymous: true,
+      fetchOptions: {
+        fetch,
+        headers: accessToken ? { Authorization: "Bearer " + accessToken } : {},
+      },
     },
     dataApi: {
       url: dataApiUrl,
