@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, HeartHandshake, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { submitVisitorFeedback } from "@/lib/visitor-feedback.functions";
@@ -58,6 +58,11 @@ export function VisitorFeedback() {
   const canContinue = isSuggestion || (current?.multiple ? selectedMany.length > 0 : Boolean(selected));
   const progress = Math.round(((step + 1) / (lastStep + 1)) * 100);
 
+  const close = useCallback(() => {
+    setOpen(false);
+    try { sessionStorage.setItem("chretien-foot-visitor-feedback-v1", "closed"); } catch { /* Non-blocking. */ }
+  }, []);
+
   useEffect(() => {
     try {
       if (sessionStorage.getItem("chretien-foot-visitor-feedback-v1")) return;
@@ -76,12 +81,7 @@ export function VisitorFeedback() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
-
-  const close = () => {
-    setOpen(false);
-    try { sessionStorage.setItem("chretien-foot-visitor-feedback-v1", "closed"); } catch { /* Non-blocking. */ }
-  };
+  }, [open, close]);
 
   const choose = (value: string) => {
     if (!current) return;
