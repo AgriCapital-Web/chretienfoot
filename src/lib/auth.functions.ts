@@ -68,7 +68,7 @@ export const requestAdminPasswordReset = createServerFn({ method: "POST" })
   });
 
 export const getAdminSession = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context }) => {
     const { data } = await context.supabase.rpc("has_role", {
       _user_id: context.userId,
