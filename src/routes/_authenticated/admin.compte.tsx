@@ -17,7 +17,7 @@ function AccountPage() {
     if (password.length < 10 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) { toast.error("Le nouveau mot de passe doit contenir 10 caractères, des lettres et des chiffres."); return; }
     if (password !== confirmation) { toast.error("Les deux mots de passe ne correspondent pas."); return; }
     setPending(true);
-    const { error } = await supabase.auth.updateUser({ password, current_password: current });
+    const { error } = await supabase.auth.updateUser({ password });
     setPending(false);
     if (error) { toast.error("Vérifiez le mot de passe actuel puis réessayez."); return; }
     setCurrent(""); setPassword(""); setConfirmation(""); toast.success("Mot de passe modifié");
