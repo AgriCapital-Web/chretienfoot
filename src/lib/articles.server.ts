@@ -1,55 +1,30 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Database, Tables } from "@/integrations/supabase/types";
+import { createPublicClient } from "@/integrations/supabase/client.server";
+import type { Tables } from "@/integrations/supabase/types";
 import type { Article, ArticleImage } from "./articles";
 
 export type ArticleRow = Tables<"articles"> & {
   article_images: Tables<"article_images">[] | null;
 };
 
-export function createPublicClient() {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("Le service de contenu est indisponible");
-  return createClient<Database>(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const headers = new Headers(input instanceof Request ? input.headers : undefined);
-        if (init?.headers) new Headers(init.headers).forEach((value, name) => headers.set(name, value));
-        if (headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
-        headers.set("apikey", key);
-        return fetch(input, { ...init, headers });
-      },
-    },
-  });
-}
+export { createPublicClient };
 
-async function signedImage(
-  client: SupabaseClient<Database>,
-  sourceUrl: string | null,
-  sourcePath: string | null,
-) {
+function resolveImage(sourceUrl: string | null, sourcePath: string | null) {
   if (sourceUrl) return sourceUrl;
-  if (!sourcePath) return "";
-  const { data, error } = await client.storage.from("reportages").createSignedUrl(sourcePath, 604800);
-  return error ? "" : data.signedUrl;
+  if (sourcePath?.startsWith("/")) return sourcePath;
+  const endpoint = process.env["AWS_ENDPOINT_URL_S3"];
+  return sourcePath && endpoint ? `${endpoint}/reportages/${sourcePath}` : "";
 }
 
-export async function mapArticleRows(
-  rows: ArticleRow[],
-  client: SupabaseClient<Database>,
-): Promise<Article[]> {
-  return Promise.all(rows.map(async (row) => {
-    const coverImage = await signedImage(client, row.cover_image_url, row.cover_image_path);
-    const sourceImages = row.article_images ?? [];
-    const images: ArticleImage[] = await Promise.all(sourceImages.map(async (image) => ({
+export async function mapArticleRows(rows: ArticleRow[]): Promise<Article[]> {
+  return rows.map((row) => {
+    const images: ArticleImage[] = (row.article_images ?? []).map((image) => ({
       id: image.id,
-      imageUrl: await signedImage(client, image.image_url, image.image_path),
+      imageUrl: resolveImage(image.image_url, image.image_path),
       imagePath: image.image_path,
       altText: image.alt_text,
       caption: image.caption,
       sortOrder: image.sort_order,
-    })));
+    }));
     return {
       id: row.id,
       slug: row.slug,
@@ -59,7 +34,7 @@ export async function mapArticleRows(
       category: row.category,
       location: row.location,
       authorName: row.author_name,
-      coverImage,
+      coverImage: resolveImage(row.cover_image_url, row.cover_image_path),
       coverImageUrl: row.cover_image_url,
       coverImagePath: row.cover_image_path,
       coverAlt: row.cover_alt,
@@ -73,5 +48,5 @@ export async function mapArticleRows(
       updatedAt: row.updated_at,
       images: images.toSorted((a, b) => a.sortOrder - b.sortOrder),
     };
-  }));
+  });
 }

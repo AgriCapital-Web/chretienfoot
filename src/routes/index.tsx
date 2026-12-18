@@ -9,13 +9,13 @@ import { RouteError, RouteNotFound } from "@/components/route-state";
 import { activities, images, values } from "@/lib/content";
 import { SiteImage } from "@/components/site-image";
 import { publishedArticlesQuery } from "@/lib/queries";
-import { seoHead } from "@/lib/seo";
-import openingVideo from "@/assets/videos/chretien-foot-ouverture.mp4.asset.json";
+import { BRAND_LOGO, seoHead } from "@/lib/seo";
+import openingVideo from "@/assets/videos/1057880811_1797552233658490.mp4";
 import { VisitorFeedback } from "@/components/visitor-feedback";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publishedArticlesQuery),
-  head: () => seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse à Yamoussoukro", description: "Découvrez CHRÉTIEN FOOT, ses reportages, ses actions et sa mission d’évangélisation par le football. Une initiative pour rassembler et accompagner la jeunesse autour de Jésus-Christ.", path: "/", image: "/images/og-chretien-foot.svg" }),
+  head: () => seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse à Yamoussoukro", description: "Découvrez CHRÉTIEN FOOT, ses reportages, ses actions et sa mission d’évangélisation par le football. Une initiative pour rassembler et accompagner la jeunesse autour de Jésus-Christ.", path: "/", image: BRAND_LOGO, video: openingVideo }),
   component: HomePage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -39,6 +39,6 @@ function HomePage() {
     <section className="section-shell py-16 md:py-20"><Reveal><div className="mb-8"><p className="eyebrow">Avec nous</p><h2 className="display-title mt-5 text-5xl md:text-6xl">Une vision portée <span className="text-primary">ensemble.</span></h2></div><PartnersMarquee compact /></Reveal></section>
     <section className="relative isolate overflow-hidden py-28 text-center"><SiteImage src={images.hero} alt="" width={1536} height={864} className="absolute inset-0 -z-20 size-full object-cover" /><div className="absolute inset-0 -z-10 bg-background/85" /><Reveal><div className="section-shell"><p className="eyebrow">Yakro 2027</p><h2 className="display-title mx-auto mt-6 max-w-4xl text-6xl md:text-8xl">Le terrain de la <span className="text-primary">destinée.</span></h2><p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-muted-foreground">Églises, entreprises, institutions et personnes de bonne volonté : devenons ensemble les acteurs de cette vision.</p><Link to="/sengager" className="mt-8 inline-flex items-center gap-3 bg-primary px-7 py-4 text-xs font-extrabold uppercase tracking-widest text-primary-foreground">Rejoindre le mouvement <ArrowUpRight className="size-4" /></Link></div></Reveal></section>
     <VisitorFeedback />
-    <section className="section-shell py-20 md:py-28" aria-labelledby="merci-titre"><Reveal><div className="mx-auto max-w-4xl text-center"><p className="eyebrow">Merci</p><h2 id="merci-titre" className="display-title mt-6 text-6xl md:text-8xl">Cette vision se construit <span className="text-primary">ensemble.</span></h2><p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-muted-foreground">À chaque jeune, famille, église, partenaire et personne qui nous accompagne : merci pour votre confiance et votre engagement. Continuons à faire du football un chemin de foi, d’unité et d’espérance.</p></div></Reveal><Reveal delay={120}><div className="mx-auto mt-12 max-w-5xl overflow-hidden bg-card"><video controls playsInline preload="metadata" poster={images.hero} className="aspect-video w-full bg-black object-cover" aria-label="Vidéo de présentation de CHRÉTIEN FOOT"><source src={openingVideo.url} type="video/mp4" />Votre navigateur ne prend pas en charge la lecture vidéo.</video></div></Reveal></section>
+    <section className="section-shell py-20 md:py-28" aria-labelledby="merci-titre"><Reveal><div className="mx-auto max-w-4xl text-center"><p className="eyebrow">Merci</p><h2 id="merci-titre" className="display-title mt-6 text-6xl md:text-8xl">Cette vision se construit <span className="text-primary">ensemble.</span></h2><p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-muted-foreground">À chaque jeune, famille, église, partenaire et personne qui nous accompagne : merci pour votre confiance et votre engagement. Continuons à faire du football un chemin de foi, d’unité et d’espérance.</p></div></Reveal><Reveal delay={120}><div className="mx-auto mt-12 max-w-5xl overflow-hidden bg-card"><video controls playsInline preload="metadata" poster={images.hero} className="aspect-video w-full bg-black object-cover" aria-label="Vidéo de présentation de CHRÉTIEN FOOT"><source src={openingVideo} type="video/mp4" />Votre navigateur ne prend pas en charge la lecture vidéo.</video></div></Reveal></section>
   </main>;
 }

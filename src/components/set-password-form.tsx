@@ -12,7 +12,7 @@ export function SetPasswordForm({ mode }: { mode: "invite" | "recovery" }) {
   useEffect(() => {
     const expectedType = mode === "invite" ? "invite" : "recovery";
     const hash = window.location.hash;
-    const validType = hash.includes(`type=${expectedType}`);
+    const validType = hash.includes(`type=${expectedType}`) || (mode === "invite" && hash.includes("type=recovery"));
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       if (session && validType && (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY" || event === "INITIAL_SESSION")) setStatus("ready");
     });

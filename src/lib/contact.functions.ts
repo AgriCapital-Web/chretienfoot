@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { notifyOwner } from "@lovable.dev/email-js";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireNeonAuth } from "@/integrations/supabase/auth-middleware";
 
 export const contactInputSchema = z.object({
   name: z.string().trim().min(2, "Indiquez votre nom").max(100),
@@ -17,8 +16,9 @@ export const submitContact = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.trap) return { ok: true };
     const id = crypto.randomUUID();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
+    const { createPublicClient } = await import("@/integrations/supabase/client.server");
+    const client = createPublicClient();
+    const { error } = await client.from("contact_submissions").insert({
       id,
       name: data.name,
       email: data.email,
@@ -27,17 +27,11 @@ export const submitContact = createServerFn({ method: "POST" })
       message: data.message,
     });
     if (error) return { ok: false, message: "Votre message n’a pas pu être enregistré. Réessayez ou contactez-nous par téléphone." };
-    const result = await notifyOwner({
-      subject: "Nouveau message — CHRÉTIEN FOOT",
-      text: `Nom : ${data.name}\nE-mail : ${data.email}\nOrganisation : ${data.organisation || "Non renseignée"}\nSujet : ${data.subject}\n\n${data.message}`,
-      replyTo: data.email,
-    }, { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `contact-${id}` });
-    console.log("owner notification", JSON.stringify({ sent: result.sent, reason: result.sent ? undefined : result.reason }));
     return { ok: true };
   });
 
 export const getContactMessages = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context }) => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (isAdmin !== true) throw new Error("Accès réservé à l’administrateur");
@@ -48,7 +42,7 @@ export const getContactMessages = createServerFn({ method: "GET" })
 
 export const updateContactStatus = createServerFn({ method: "POST" })
   .inputValidator((value) => z.object({ id: z.string().uuid(), status: z.enum(["new", "read", "archived"]) }).parse(value))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context, data }) => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (isAdmin !== true) throw new Error("Accès réservé à l’administrateur");
