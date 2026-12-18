@@ -21,6 +21,8 @@ export function createNeonServerClient(accessToken?: string) {
   });
 }
 
+export const createPublicClient = () => createNeonServerClient();
+
 // Client serveur public : les écritures publiques restent limitées par les grants et les politiques RLS de Neon.
 export const supabaseAdmin = new Proxy({} as ReturnType<typeof createNeonServerClient>, {
   get(_target, property, receiver) {
