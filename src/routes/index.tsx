@@ -9,13 +9,13 @@ import { RouteError, RouteNotFound } from "@/components/route-state";
 import { activities, images, values } from "@/lib/content";
 import { SiteImage } from "@/components/site-image";
 import { publishedArticlesQuery } from "@/lib/queries";
-import { seoHead } from "@/lib/seo";
+import { BRAND_LOGO, seoHead } from "@/lib/seo";
 import openingVideo from "@/assets/videos/1057880811_1797552233658490.mp4";
 import { VisitorFeedback } from "@/components/visitor-feedback";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publishedArticlesQuery),
-  head: () => seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse à Yamoussoukro", description: "Découvrez CHRÉTIEN FOOT, ses reportages, ses actions et sa mission d’évangélisation par le football. Une initiative pour rassembler et accompagner la jeunesse autour de Jésus-Christ.", path: "/", image: "/images/og-chretien-foot.svg", video: openingVideo }),
+  head: () => seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse à Yamoussoukro", description: "Découvrez CHRÉTIEN FOOT, ses reportages, ses actions et sa mission d’évangélisation par le football. Une initiative pour rassembler et accompagner la jeunesse autour de Jésus-Christ.", path: "/", image: BRAND_LOGO, video: openingVideo }),
   component: HomePage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
