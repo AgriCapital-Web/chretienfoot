@@ -1,0 +1,17 @@
+{
+  "name": "CHRÉTIEN FOOT",
+  "short_name": "Chrétien Foot",
+  "description": "Football, foi et jeunesse en Côte d’Ivoire.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/brand/chretien-foot-20261218.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

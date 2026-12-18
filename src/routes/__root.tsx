@@ -10,13 +10,12 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
-import officialLogo from "@/assets/Logo Chrétien Foot.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useRouterState } from "@tanstack/react-router";
-import { seoHead } from "@/lib/seo";
+import { seoHead, BRAND_LOGO } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -56,15 +55,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#ffffff" },
-      ...seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse en Côte d’Ivoire", description: "CHRÉTIEN FOOT mobilise la jeunesse autour du football et de l’Évangile. Découvrez nos activités, actualités, événements et engagements à Yamoussoukro.", path: "/", image: "/images/og-chretien-foot.svg" }).meta,
+      ...seoHead({ title: "CHRÉTIEN FOOT | Football, foi et jeunesse en Côte d’Ivoire", description: "CHRÉTIEN FOOT mobilise la jeunesse autour du football et de l’Évangile. Découvrez nos activités, actualités, événements et engagements à Yamoussoukro.", path: "/", image: BRAND_LOGO }).meta,
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" },
-      { rel: "icon", href: officialLogo, type: "image/png" },
-      { rel: "apple-touch-icon", href: officialLogo },
+      { rel: "icon", href: BRAND_LOGO, type: "image/png" },
+      { rel: "shortcut icon", href: BRAND_LOGO, type: "image/png" },
+      { rel: "apple-touch-icon", href: BRAND_LOGO },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
