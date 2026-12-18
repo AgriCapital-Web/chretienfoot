@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireNeonAuth } from "@/integrations/supabase/auth-middleware";
 
 export const contactInputSchema = z.object({
   name: z.string().trim().min(2, "Indiquez votre nom").max(100),
