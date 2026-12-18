@@ -31,7 +31,7 @@ export async function requireAdmin() {
 export async function openSession(userId: string) {
   const token = crypto.randomUUID() + crypto.randomUUID();
   await neonExecute("insert into public.cf_admin_sessions(token_hash,user_id,expires_at) values($1,$2,now()+interval '7 days')", [await digest(token), userId]);
-  const secure = getRequestUrl().startsWith("https:");
+  const secure = getRequestUrl().protocol === "https:";
   setCookie("cf-admin", token, { httpOnly: true, secure, sameSite: secure ? "none" : "lax", path: "/", maxAge: 604800 });
   setResponseHeader("Cache-Control", "private, no-store");
 }
