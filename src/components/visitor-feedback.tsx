@@ -83,7 +83,7 @@ export function VisitorFeedback() {
     if (!current) return;
     if (current.key === "relationship") {
       setAnswers((previous) => {
-        const next = { ...previous, relationship: value };
+        const next: Answers = { ...previous, relationship: value };
         ["activities", "experience", "improvements", "discovery", "interests", "clarity"].forEach((key) => delete next[key]);
         return next;
       });
