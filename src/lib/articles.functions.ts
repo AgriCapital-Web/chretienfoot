@@ -42,7 +42,7 @@ export const getPublishedArticle = createServerFn({ method: "GET" })
   });
 
 export const getAdminArticles = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data, error } = await context.supabase.from("articles")
@@ -57,7 +57,7 @@ export const getAdminArticles = createServerFn({ method: "GET" })
 
 export const getAdminArticle = createServerFn({ method: "GET" })
   .inputValidator((value) => z.object({ id: z.string().uuid() }).parse(value))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: row, error } = await context.supabase.from("articles")
@@ -72,7 +72,7 @@ export const getAdminArticle = createServerFn({ method: "GET" })
 
 export const saveArticle = createServerFn({ method: "POST" })
   .inputValidator((value) => articleInputSchema.parse(value))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const previous = data.id
@@ -141,7 +141,7 @@ export const saveArticle = createServerFn({ method: "POST" })
 
 export const deleteArticle = createServerFn({ method: "POST" })
   .inputValidator((value) => z.object({ id: z.string().uuid() }).parse(value))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: article, error: readError } = await context.supabase.from("articles")
