@@ -43,8 +43,8 @@ export function VisitorFeedback() {
   const [suggestion, setSuggestion] = useState("");
   const [complete, setComplete] = useState(false);
   const questions = useMemo(
-    () => questionsFor(typeof answers.relationship === "string" ? answers.relationship : undefined),
-    [answers.relationship],
+    () => questionsFor(typeof answers["relationship"] === "string" ? answers["relationship"] : undefined),
+    [answers["relationship"]],
   );
   const lastStep = questions.length;
   const isSuggestion = step === lastStep;
@@ -139,7 +139,7 @@ export function VisitorFeedback() {
               <Button onClick={close} className="mt-7 h-12 bg-[#10275a] px-7 font-bold hover:bg-[#193b7e]">Terminer</Button>
             </div>
           ) : (
-            <div key={step + "-" + String(answers.relationship ?? "start")} className="mt-5 animate-[visitor-question-in_.3s_ease-out_both]">
+            <div key={step + "-" + String(answers["relationship"] ?? "start")} className="mt-5 animate-[visitor-question-in_.3s_ease-out_both]">
               <div className="flex items-center justify-between text-xs font-bold text-slate-400">
                 <span>QUESTION {step + 1} / {lastStep + 1}</span><span>{progress}%</span>
               </div>
