@@ -1,4 +1,4 @@
-import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, PutBucketCorsCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const endpoint = process.env["AWS_ENDPOINT_URL_S3"];
@@ -18,9 +18,36 @@ function client() {
   });
 }
 
+let corsSetup: Promise<void> | undefined;
+
+async function ensureBucketCors(s3: S3Client) {
+  corsSetup ??= s3.send(new PutBucketCorsCommand({
+    Bucket: "reportages",
+    CORSConfiguration: {
+      CORSRules: [{
+        AllowedOrigins: [
+          "https://chretienfoot.vercel.app",
+          "https://chretienfoot-git-fix-launch-og-test-adminagricapitals-projects.vercel.app",
+          "http://localhost:5173",
+        ],
+        AllowedMethods: ["GET", "PUT", "HEAD"],
+        AllowedHeaders: ["*"],
+        ExposeHeaders: ["ETag"],
+        MaxAgeSeconds: 3600,
+      }],
+    },
+  })).then(() => undefined).catch((error) => {
+    corsSetup = undefined;
+    throw error;
+  });
+  await corsSetup;
+}
+
 export async function createReportageUpload(key: string, contentType: string) {
+  const s3 = client();
+  await ensureBucketCors(s3);
   const command = new PutObjectCommand({ Bucket: "reportages", Key: key, ContentType: contentType });
-  const url = await getSignedUrl(client(), command, { expiresIn: 300 });
+  const url = await getSignedUrl(s3, command, { expiresIn: 300 });
   return {
     url,
     key,
