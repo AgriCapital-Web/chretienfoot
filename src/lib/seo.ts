@@ -46,7 +46,7 @@ export function seoHead({
       { property: "og:url", content: canonical },
       { property: "og:image", content: ogImage },
       { property: "og:image:secure_url", content: ogImage },
-      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:type", content: ogImage.endsWith(".svg") ? "image/svg+xml" : "image/png" },
       { property: "og:image:alt", content: "Logo officiel de CHRÉTIEN FOOT" },
       ...(ogVideo ? [
         { property: "og:video", content: ogVideo },
@@ -56,7 +56,7 @@ export function seoHead({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: cleanDescription },
-      { name: "twitter:image", content: ogImage },
+      { name: "twitter:image", content: absoluteUrl(BRAND_LOGO) },
       { name: "twitter:image:alt", content: "Logo officiel de CHRÉTIEN FOOT" },
     ],
     links: [{ rel: "canonical", href: canonical }],
