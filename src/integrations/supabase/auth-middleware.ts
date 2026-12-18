@@ -2,12 +2,16 @@ import { createMiddleware } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createNeonServerClient } from "./client.server";
 
+function unauthorized() {
+  return Object.assign(new Error("Unauthorized"), { statusCode: 401 });
+}
+
 export const requireNeonAuth = createMiddleware({ type: "function" }).server(
   async ({ next }) => {
     const request = getRequest();
     const authorization = request?.headers.get("authorization");
     if (!authorization?.startsWith("Bearer ")) {
-      throw new Error("Unauthorized");
+      throw unauthorized();
     }
     const token = authorization.slice(7).trim();
     if (!token || token.split(".").length !== 3) throw new Error("Unauthorized");
