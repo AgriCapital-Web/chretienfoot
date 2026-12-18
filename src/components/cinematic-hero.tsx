@@ -38,9 +38,9 @@ export function CinematicHero() {
           </h1>
           <div className="hero-line-delay-2 mt-7 flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
             <p className="max-w-md text-sm leading-7 text-muted-foreground">Foi, jeunesse et fraternité. Une initiative chrétienne qui fait du sport un chemin vers Jésus-Christ.</p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/actualites" className="inline-flex items-center gap-3 bg-primary px-6 py-4 text-xs font-extrabold uppercase tracking-widest text-primary-foreground transition-transform hover:-translate-y-1">Nos reportages <ArrowUpRight className="size-4" /></Link>
-              <Link to="/mission" className="inline-flex items-center border border-input bg-background/20 px-6 py-4 text-xs font-bold uppercase tracking-widest backdrop-blur-md transition-colors hover:bg-background/50">Notre mission</Link>
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3">
+              <Link to="/actualites" className="inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap bg-primary px-2.5 py-4 text-[0.58rem] font-extrabold uppercase tracking-[0.06em] text-primary-foreground transition-transform hover:-translate-y-1 sm:gap-3 sm:px-6 sm:text-xs sm:tracking-widest">Nos reportages <ArrowUpRight className="size-3.5 shrink-0 sm:size-4" /></Link>
+              <Link to="/mission" className="inline-flex min-w-0 items-center justify-center whitespace-nowrap border border-input bg-background/20 px-2.5 py-4 text-[0.58rem] font-bold uppercase tracking-[0.06em] backdrop-blur-md transition-colors hover:bg-background/50 sm:px-6 sm:text-xs sm:tracking-widest">Notre mission</Link>
             </div>
           </div>
         </div>
