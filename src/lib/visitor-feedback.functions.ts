@@ -13,7 +13,8 @@ export const submitVisitorFeedback = createServerFn({ method: "POST" })
   .inputValidator((value) => visitorFeedbackSchema.parse(value))
   .handler(async ({ data }) => {
     if (data.trap) return { ok: true };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { createPublicClient } = await import("@/integrations/supabase/client.server");
+    const supabaseAdmin = createPublicClient();
     const client = supabaseAdmin as unknown as {
       from: (table: string) => {
         insert: (values: Record<string, unknown>) => Promise<{ error: { message?: string } | null }>;
