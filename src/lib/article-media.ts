@@ -18,12 +18,12 @@ export const launchGallery: ArticleImage[] = [
 ];
 
 export function resolveArticleCoverImage(article: Article) {
+  const slug = article.slug.toLocaleLowerCase("fr");
+  if (slug.includes("lancement") || slug.includes("yakro")) return fieldPhoto1;
   const current = article.coverImage;
   if (current && !["/images/og-chretien-foot.svg", "/images/og-yakro-tour-2027.svg", "/images/image-unavailable.svg"].includes(current)) {
     return current;
   }
-  const slug = article.slug.toLocaleLowerCase("fr");
-  if (slug.includes("yakro") || slug.includes("lancement")) return "/images/yakro-tour-launch.svg";
   if (slug.includes("talent") || slug.includes("detect")) return fieldPhoto3;
   if (slug.includes("eglise") || slug.includes("football-pont")) return fieldPhoto2;
   if (slug.includes("jeunesse") || slug.includes("jeune")) return fieldPhoto4;
