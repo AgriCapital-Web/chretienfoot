@@ -2,7 +2,7 @@ import { createMiddleware } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createNeonServerClient } from "./client.server";
 
-export const requireSupabaseAuth = createMiddleware({ type: "function" }).server(
+export const requireNeonAuth = createMiddleware({ type: "function" }).server(
   async ({ next }) => {
     const request = getRequest();
     const authorization = request?.headers.get("authorization");
