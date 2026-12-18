@@ -18,6 +18,7 @@ export function createNeonServerClient(accessToken?: string) {
       url: dataApiUrl,
       options: {
         global: {
+          fetch,
           headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
         },
       },
