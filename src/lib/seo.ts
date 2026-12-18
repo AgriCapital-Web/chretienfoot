@@ -28,7 +28,7 @@ export function seoHead({
   const canonical = absoluteUrl(path);
   const ogImage = absoluteUrl(image);
   const cleanDescription = description.trim().slice(0, 160);
-  const imagePath = ogImage.split("?")[0].toLowerCase();
+  const imagePath = (ogImage.split("?")[0] ?? "").toLowerCase();
   const imageType = imagePath.endsWith(".png") ? "image/png" : imagePath.endsWith(".jpg") || imagePath.endsWith(".jpeg") ? "image/jpeg" : imagePath.endsWith(".webp") ? "image/webp" : "image/svg+xml";
   return {
     meta: [
@@ -74,7 +74,7 @@ export function articleSeo(article: {
     path: `/actualites/${article.slug}`,
     image: article.ogImageUrl || article.coverImage,
     type: "article",
-    publishedAt: article.publishedAt,
-    authorName: article.authorName,
+    publishedAt: article.publishedAt ?? null,
+    authorName: article.authorName ?? SITE_NAME,
   });
 }
