@@ -11,7 +11,8 @@ export { createPublicClient };
 function resolveImage(sourceUrl: string | null, sourcePath: string | null) {
   if (sourceUrl) return sourceUrl;
   if (sourcePath?.startsWith("/")) return sourcePath;
-  return "";
+  const endpoint = process.env["AWS_ENDPOINT_URL_S3"];
+  return sourcePath && endpoint ? `${endpoint}/reportages/${sourcePath}` : "";
 }
 
 export async function mapArticleRows(rows: ArticleRow[]): Promise<Article[]> {
