@@ -31,7 +31,7 @@ export const submitContact = createServerFn({ method: "POST" })
   });
 
 export const getContactMessages = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context }) => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (isAdmin !== true) throw new Error("Accès réservé à l’administrateur");
@@ -42,7 +42,7 @@ export const getContactMessages = createServerFn({ method: "GET" })
 
 export const updateContactStatus = createServerFn({ method: "POST" })
   .inputValidator((value) => z.object({ id: z.string().uuid(), status: z.enum(["new", "read", "archived"]) }).parse(value))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context, data }) => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (isAdmin !== true) throw new Error("Accès réservé à l’administrateur");
