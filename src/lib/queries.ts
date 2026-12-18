@@ -2,13 +2,33 @@ import { queryOptions } from "@tanstack/react-query";
 import { getAdminArticle, getAdminArticles, getPublishedArticle, getPublishedArticles } from "./articles.functions";
 import { yakroLaunchArticle } from "./launch-article";
 
+function normalizePublishedArticle(article: typeof yakroLaunchArticle) {
+  if (article.slug !== yakroLaunchArticle.slug) return article;
+  return {
+    ...article,
+    title: yakroLaunchArticle.title,
+    excerpt: yakroLaunchArticle.excerpt,
+    body: yakroLaunchArticle.body,
+    authorName: yakroLaunchArticle.authorName,
+    coverImage: yakroLaunchArticle.coverImage,
+    coverImageUrl: yakroLaunchArticle.coverImageUrl,
+    coverImagePath: null,
+    coverAlt: yakroLaunchArticle.coverAlt,
+    seoTitle: yakroLaunchArticle.seoTitle,
+    seoDescription: yakroLaunchArticle.seoDescription,
+    ogImageUrl: yakroLaunchArticle.ogImageUrl,
+    images: yakroLaunchArticle.images,
+  };
+}
+
 export const publishedArticlesQuery = queryOptions({
   queryKey: ["articles", "published"],
   queryFn: async () => {
     try {
       const articles = await getPublishedArticles();
-      return articles.some((article) => article.slug === yakroLaunchArticle.slug)
-        ? articles
+      const launchExists = articles.some((article) => article.slug === yakroLaunchArticle.slug);
+      return launchExists
+        ? articles.map((article) => normalizePublishedArticle(article as typeof yakroLaunchArticle))
         : [yakroLaunchArticle, ...articles];
     } catch (error) {
       console.error("Impossible de charger les reportages publiés :", error);
@@ -23,7 +43,8 @@ export const publishedArticleQuery = (slug: string) => queryOptions({
   queryFn: async () => {
     try {
       const article = await getPublishedArticle({ data: { slug } });
-      return article ?? (slug === yakroLaunchArticle.slug ? yakroLaunchArticle : null);
+      if (!article) return slug === yakroLaunchArticle.slug ? yakroLaunchArticle : null;
+      return normalizePublishedArticle(article as typeof yakroLaunchArticle);
     } catch (error) {
       console.error("Impossible de charger ce reportage :", error);
       return slug === yakroLaunchArticle.slug ? yakroLaunchArticle : null;
