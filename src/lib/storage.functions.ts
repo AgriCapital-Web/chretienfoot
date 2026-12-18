@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { createReportageUpload } from "./storage.server";
 
 export const createReportageUploadUrl = createServerFn({ method: "POST" })
   .inputValidator((value) => z.object({
@@ -10,5 +9,6 @@ export const createReportageUploadUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context, data }) => {
     const key = `${context.userId}/${crypto.randomUUID()}.webp`;
+    const { createReportageUpload } = await import("./storage.server");
     return createReportageUpload(key, data.contentType);
   });
