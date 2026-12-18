@@ -27,16 +27,20 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="section-shell flex flex-col items-center gap-3 py-5 text-center text-xs text-muted-foreground">
-          <p>© CHRÉTIEN FOOT — Ensemble, les âmes reviendront à Jésus-Christ.</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <div className="section-shell flex w-full flex-col items-center gap-3 py-5 text-center text-xs text-muted-foreground">
+          <p className="w-full text-center">© CHRÉTIEN FOOT — Ensemble, les âmes reviendront à Jésus-Christ.</p>
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
             <Link to="/confidentialite" className="hover:text-primary">Confidentialité</Link>
             <Link to="/admin/connexion" className="hover:text-primary">Administration</Link>
           </div>
-          <span className="inline-flex items-center justify-center gap-1.5 normal-case tracking-normal text-center">
-            Développé par
-            <span className="font-extrabold tracking-tight"><span className="text-[#142b4a]">InovDigit</span><span className="text-[#e6a52d]">_Studio</span></span>
-          </span>
+          <div className="flex w-full justify-center text-center">
+            <p className="m-0 block w-full text-center" style={{ textAlign: "center" }}>
+              <span className="inline-flex items-center justify-center gap-1.5 normal-case tracking-normal">
+                Développé par
+                <span className="font-extrabold tracking-tight"><span className="text-[#142b4a]">InovDigit</span><span className="text-[#e6a52d]">_Studio</span></span>
+              </span>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
