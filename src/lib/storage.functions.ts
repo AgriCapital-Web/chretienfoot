@@ -6,7 +6,7 @@ export const createReportageUploadUrl = createServerFn({ method: "POST" })
   .inputValidator((value) => z.object({
     contentType: z.enum(["image/webp"]),
   }).parse(value))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async ({ context, data }) => {
     const key = `${context.userId}/${crypto.randomUUID()}.webp`;
     const { createReportageUpload } = await import("./storage.server");
