@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireNeonAuth } from "@/integrations/supabase/auth-middleware";
 
 const usernameSchema = z.string().trim().min(3).max(40).transform((value) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
