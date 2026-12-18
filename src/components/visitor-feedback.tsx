@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, HeartHandshake, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { submitVisitorFeedback } from "@/lib/visitor-feedback.functions";
 
 type Answers = Record<string, string | string[]>;
 type Question = { key: string; title: string; options: string[]; multiple?: boolean };
@@ -42,6 +44,7 @@ export function VisitorFeedback() {
   const [answers, setAnswers] = useState<Answers>({});
   const [suggestion, setSuggestion] = useState("");
   const [complete, setComplete] = useState(false);
+  const [saving, setSaving] = useState(false);
   const questions = useMemo(
     () => questionsFor(typeof answers["relationship"] === "string" ? answers["relationship"] : undefined),
     [answers["relationship"]],
@@ -99,7 +102,37 @@ export function VisitorFeedback() {
     }
   };
 
-  const finish = () => setComplete(true);
+  const finish = async () => {
+    const relationship = answers["relationship"];
+    const visitorType = relationship === "Je participe aux activités"
+      ? "participant"
+      : relationship === "Je suis bénévole ou membre de l’équipe"
+        ? "volunteer"
+        : relationship === "Je représente une église ou un partenaire"
+          ? "church_partner"
+          : "visitor";
+    setSaving(true);
+    try {
+      const result = await submitVisitorFeedback({
+        data: {
+          visitorType,
+          responses: answers,
+          suggestion,
+          page: window.location.pathname,
+          trap: "",
+        },
+      });
+      if (!result.ok) {
+        toast.error(result.message || "Votre avis n’a pas pu être enregistré.");
+        return;
+      }
+      setComplete(true);
+    } catch {
+      toast.error("Connexion indisponible. Réessayez dans un instant.");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   if (!open) return null;
 
@@ -134,8 +167,7 @@ export function VisitorFeedback() {
             <div className="py-10 text-center">
               <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-600"><CheckCircle2 className="size-9" /></span>
               <h2 id="visitor-feedback-title" className="mt-6 text-3xl font-black text-[#10275a]">Merci pour votre participation.</h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-600">Merci d’avoir pris le temps de répondre. Vos remarques sont précieuses pour faire progresser CHRÉTIEN FOOT.</p>
-              <p className="mx-auto mt-4 max-w-md rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">La collecte des réponses sera activée dès le raccordement de la base de données. Ce questionnaire est actuellement en préparation.</p>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-600">Merci d’avoir pris le temps de répondre. Votre avis a bien été enregistré et contribuera à faire progresser CHRÉTIEN FOOT.</p>
               <Button onClick={close} className="mt-7 h-12 bg-[#10275a] px-7 font-bold hover:bg-[#193b7e]">Terminer</Button>
             </div>
           ) : (
@@ -166,7 +198,6 @@ export function VisitorFeedback() {
                   <h2 id="visitor-feedback-title" className="mt-3 max-w-xl text-2xl font-black leading-tight text-[#10275a] sm:text-3xl">Une idée ou une suggestion à partager ?</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-600">Votre commentaire est facultatif. Ne renseignez aucune donnée personnelle.</p>
                   <textarea value={suggestion} onChange={(event) => setSuggestion(event.target.value)} maxLength={1200} rows={4} placeholder="Votre suggestion pour CHRÉTIEN FOOT…" className="mt-5 w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-800 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
-                  <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">Le questionnaire est prêt. L’enregistrement des réponses sera activé après la connexion de la base de données.</p>
                 </>
               )}
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
@@ -174,7 +205,7 @@ export function VisitorFeedback() {
                   {step === 0 ? "Plus tard" : <><ArrowLeft className="size-4" /> Retour</>}
                 </button>
                 {isSuggestion ? (
-                  <Button onClick={finish} className="h-12 bg-primary px-6 font-bold text-primary-foreground hover:bg-primary/90">Terminer <ArrowRight className="ml-2 size-4" /></Button>
+                  <Button onClick={finish} disabled={saving} className="h-12 bg-primary px-6 font-bold text-primary-foreground hover:bg-primary/90">{saving ? "Enregistrement…" : "Terminer"} <ArrowRight className="ml-2 size-4" /></Button>
                 ) : (
                   <Button onClick={() => setStep((value) => value + 1)} disabled={!canContinue} className="h-12 bg-[#10275a] px-6 font-bold hover:bg-[#193b7e]">Continuer <ArrowRight className="ml-2 size-4" /></Button>
                 )}
