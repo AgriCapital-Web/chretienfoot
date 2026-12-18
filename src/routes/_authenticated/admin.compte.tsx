@@ -8,7 +8,6 @@ export const Route = createFileRoute("/_authenticated/admin/compte")({
   component: AccountPage,
 });
 function AccountPage() {
-  const [current, setCurrent] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [pending, setPending] = useState(false);
@@ -20,8 +19,8 @@ function AccountPage() {
     const { error } = await supabase.auth.updateUser({ password });
     setPending(false);
     if (error) { toast.error("Vérifiez le mot de passe actuel puis réessayez."); return; }
-    setCurrent(""); setPassword(""); setConfirmation(""); toast.success("Mot de passe modifié");
+    setPassword(""); setConfirmation(""); toast.success("Mot de passe modifié");
   }
   const field = "mt-2 w-full border border-input bg-background px-4 py-3 text-sm outline-hidden focus:border-primary";
-  return <main className="p-5 md:p-10"><p className="eyebrow">Sécurité</p><h1 className="display-title mt-4 text-6xl">Votre compte.</h1><div className="mt-10 max-w-xl border border-border bg-card p-7"><p className="text-xs uppercase tracking-widest text-muted-foreground">Nom d’utilisateur</p><p className="mt-2 font-display text-3xl font-bold">chrétienfoot</p><form onSubmit={submit} className="mt-8"><h2 className="font-display text-2xl font-bold uppercase">Changer le mot de passe</h2><label className="mt-6 block text-xs font-bold uppercase tracking-wider">Mot de passe actuel<input required type="password" value={current} onChange={(e) => setCurrent(e.target.value)} className={field} autoComplete="current-password" /></label><label className="mt-5 block text-xs font-bold uppercase tracking-wider">Nouveau mot de passe<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} autoComplete="new-password" /></label><label className="mt-5 block text-xs font-bold uppercase tracking-wider">Confirmation<input required type="password" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} className={field} autoComplete="new-password" /></label><button disabled={pending} className="mt-7 bg-primary px-6 py-4 text-xs font-bold uppercase tracking-widest text-primary-foreground">Enregistrer le nouveau mot de passe</button></form></div></main>;
+  return <main className="p-5 md:p-10"><p className="eyebrow">Sécurité</p><h1 className="display-title mt-4 text-6xl">Votre compte.</h1><div className="mt-10 max-w-xl border border-border bg-card p-7"><p className="text-xs uppercase tracking-widest text-muted-foreground">Nom d’utilisateur</p><p className="mt-2 font-display text-3xl font-bold">chrétienfoot</p><form onSubmit={submit} className="mt-8"><h2 className="font-display text-2xl font-bold uppercase">Changer le mot de passe</h2><label className="mt-5 block text-xs font-bold uppercase tracking-wider">Nouveau mot de passe<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} autoComplete="new-password" /></label><label className="mt-5 block text-xs font-bold uppercase tracking-wider">Confirmation<input required type="password" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} className={field} autoComplete="new-password" /></label><button disabled={pending} className="mt-7 bg-primary px-6 py-4 text-xs font-bold uppercase tracking-widest text-primary-foreground">Enregistrer le nouveau mot de passe</button></form></div></main>;
 }
