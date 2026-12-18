@@ -132,3 +132,22 @@ main > section.bg-card { padding-block: clamp(3rem, 5.5vw, 5rem); }
 @media (prefers-reduced-motion: reduce) {
   [class*="visitor-"] { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+
+.article-gallery-window { width: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+.article-gallery-track { display: flex; width: max-content; gap: clamp(1rem, 2.5vw, 2rem); padding-inline: 1rem; animation: article-gallery-loop 48s linear infinite; }
+.article-gallery-window:hover .article-gallery-track { animation-play-state: paused; }
+.article-gallery-card { flex: 0 0 clamp(260px, 38vw, 520px); }
+.article-gallery-frame { overflow: hidden; aspect-ratio: 4 / 3; background: var(--muted); }
+.article-gallery-image { transform: scale(1); animation: article-gallery-zoom 9s ease-in-out infinite alternate; }
+.article-gallery-card:nth-child(3n) .article-gallery-image { animation-delay: -3s; }
+.article-gallery-card:nth-child(3n + 1) .article-gallery-image { animation-delay: -6s; }
+@keyframes article-gallery-loop { to { transform: translateX(-50%); } }
+@keyframes article-gallery-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+@media (max-width: 640px) {
+  .article-gallery-card { flex-basis: min(78vw, 360px); }
+  .article-gallery-track { animation-duration: 38s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-gallery-track, .article-gallery-image { animation: none !important; }
+}
