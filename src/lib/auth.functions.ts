@@ -12,17 +12,20 @@ function requestOrigin() {
   return new URL(getRequest().url).origin;
 }
 
+function adminEmail() {
+  const email = process.env["ADMIN_EMAIL"];
+  if (!email) throw new Error("Le compte administrateur n’est pas configuré.");
+  return email;
+}
+
 export const requestAdminInvitation = createServerFn({ method: "POST" })
   .inputValidator((value) => z.object({ username: usernameSchema }).parse(value))
   .handler(async ({ data }) => {
     if (data.username !== "chretienfoot") return { ok: true };
     const { createPublicClient } = await import("./articles.server");
     const client = createPublicClient();
-    const { data: invitation } = await client
-      .from("admin_invitations").select("email, used_at").eq("username", data.username).maybeSingle();
-    if (!invitation || invitation.used_at) return { ok: true };
-    const { error } = await client.auth.resetPasswordForEmail(invitation.email, {
-      redirectTo: `${requestOrigin()}/reset-password`,
+    const { error } = await client.auth.resetPasswordForEmail(adminEmail(), {
+      redirectTo: `${requestOrigin()}/admin/installation`,
     });
     return error
       ? { ok: false, message: "Le lien de configuration n’a pas pu être envoyé. Réessayez." }
@@ -35,11 +38,8 @@ export const signInAdmin = createServerFn({ method: "POST" })
     if (data.username !== "chretienfoot") return { ok: false as const, message: "Nom d’utilisateur ou mot de passe incorrect." };
     const { createPublicClient } = await import("./articles.server");
     const client = createPublicClient();
-    const { data: invitation } = await client
-      .from("admin_invitations").select("email").eq("username", data.username).maybeSingle();
-    if (!invitation) return { ok: false as const, message: "Nom d’utilisateur ou mot de passe incorrect." };
     const { data: authData, error } = await client.auth.signInWithPassword({
-      email: invitation.email,
+      email: adminEmail(),
       password: data.password,
     });
     if (error || !authData.session || !authData.user) {
@@ -60,13 +60,9 @@ export const requestAdminPasswordReset = createServerFn({ method: "POST" })
     if (data.username === "chretienfoot") {
       const { createPublicClient } = await import("./articles.server");
       const client = createPublicClient();
-      const { data: invitation } = await client.from("admin_invitations")
-        .select("email").eq("username", data.username).maybeSingle();
-      if (invitation) {
-        await client.auth.resetPasswordForEmail(invitation.email, {
-          redirectTo: `${requestOrigin()}/reset-password`,
-        });
-      }
+      await client.auth.resetPasswordForEmail(adminEmail(), {
+        redirectTo: `${requestOrigin()}/reset-password`,
+      });
     }
     return { ok: true };
   });
