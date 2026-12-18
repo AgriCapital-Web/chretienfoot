@@ -94,9 +94,14 @@ export function VisitorFeedback() {
     }
     if (current.multiple) {
       setAnswers((previous) => {
-        const value = previous[current.key];
-        const existing = Array.isArray(value) ? value : [];
-        return { ...previous, [current.key]: existing.includes(value) ? existing.filter((item) => item !== value) : [...existing, value] };
+        const existingValue = previous[current.key];
+        const existing = Array.isArray(existingValue) ? existingValue : [];
+        return {
+          ...previous,
+          [current.key]: existing.includes(value)
+            ? existing.filter((item) => item !== value)
+            : [...existing, value],
+        };
       });
     } else {
       setAnswers((previous) => ({ ...previous, [current.key]: value }));
