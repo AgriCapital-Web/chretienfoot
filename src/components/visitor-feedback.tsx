@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, HeartHandshake, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { submitVisitorFeedback } from "@/lib/visitor-feedback.functions";
 
 type Answers = Record<string, string | string[]>;
 type Question = { key: string; title: string; options: string[]; multiple?: boolean };
@@ -42,10 +41,7 @@ export function VisitorFeedback() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [suggestion, setSuggestion] = useState("");
-  const [sending, setSending] = useState(false);
   const [complete, setComplete] = useState(false);
-  const [error, setError] = useState("");
-  const [trap, setTrap] = useState("");
   const questions = useMemo(
     () => questionsFor(typeof answers.relationship === "string" ? answers.relationship : undefined),
     [answers.relationship],
@@ -103,35 +99,7 @@ export function VisitorFeedback() {
     }
   };
 
-  const send = async () => {
-    setSending(true);
-    setError("");
-    const relationship = typeof answers.relationship === "string" ? answers.relationship : "";
-    const visitorType = relationship === "Je participe aux activités"
-      ? "participant"
-      : relationship === "Je suis bénévole ou membre de l’équipe"
-        ? "volunteer"
-        : relationship === "Je représente une église ou un partenaire"
-          ? "church_partner"
-          : "visitor";
-    try {
-      const result = await submitVisitorFeedback({
-        data: {
-          visitorType,
-          responses: answers,
-          suggestion: suggestion.trim(),
-          page: window.location.pathname,
-          trap,
-        },
-      });
-      if (!result.ok) throw new Error(result.message);
-      setComplete(true);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Votre avis n’a pas pu être envoyé. Réessayez.");
-    } finally {
-      setSending(false);
-    }
-  };
+  const finish = () => setComplete(true);
 
   if (!open) return null;
 
@@ -166,7 +134,8 @@ export function VisitorFeedback() {
             <div className="py-10 text-center">
               <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-600"><CheckCircle2 className="size-9" /></span>
               <h2 id="visitor-feedback-title" className="mt-6 text-3xl font-black text-[#10275a]">Merci pour votre participation.</h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-600">Votre avis nous aidera à mieux répondre aux attentes des jeunes, des églises et de toutes les personnes qui accompagnent CHRÉTIEN FOOT.</p>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-600">Merci d’avoir pris le temps de répondre. Vos remarques sont précieuses pour faire progresser CHRÉTIEN FOOT.</p>
+              <p className="mx-auto mt-4 max-w-md rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">La collecte des réponses sera activée dès le raccordement de la base de données. Ce questionnaire est actuellement en préparation.</p>
               <Button onClick={close} className="mt-7 h-12 bg-[#10275a] px-7 font-bold hover:bg-[#193b7e]">Terminer</Button>
             </div>
           ) : (
@@ -197,24 +166,22 @@ export function VisitorFeedback() {
                   <h2 id="visitor-feedback-title" className="mt-3 max-w-xl text-2xl font-black leading-tight text-[#10275a] sm:text-3xl">Une idée ou une suggestion à partager ?</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-600">Votre commentaire est facultatif. Ne renseignez aucune donnée personnelle.</p>
                   <textarea value={suggestion} onChange={(event) => setSuggestion(event.target.value)} maxLength={1200} rows={4} placeholder="Votre suggestion pour CHRÉTIEN FOOT…" className="mt-5 w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-800 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
-                  <label className="sr-only">Ne pas remplir ce champ</label>
-                  <input tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} className="hidden" aria-hidden="true" />
+                  <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">Le questionnaire est prêt. L’enregistrement des réponses sera activé après la connexion de la base de données.</p>
                 </>
               )}
-              {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <button type="button" onClick={() => step === 0 ? close() : setStep((value) => value - 1)} className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-100">
                   {step === 0 ? "Plus tard" : <><ArrowLeft className="size-4" /> Retour</>}
                 </button>
                 {isSuggestion ? (
-                  <Button onClick={() => void send()} disabled={sending} className="h-12 bg-primary px-6 font-bold text-primary-foreground hover:bg-primary/90">{sending ? "Envoi…" : "Envoyer mon avis"} <ArrowRight className="ml-2 size-4" /></Button>
+                  <Button onClick={finish} className="h-12 bg-primary px-6 font-bold text-primary-foreground hover:bg-primary/90">Terminer <ArrowRight className="ml-2 size-4" /></Button>
                 ) : (
                   <Button onClick={() => setStep((value) => value + 1)} disabled={!canContinue} className="h-12 bg-[#10275a] px-6 font-bold hover:bg-[#193b7e]">Continuer <ArrowRight className="ml-2 size-4" /></Button>
                 )}
               </div>
             </div>
           )}
-          <p className="mt-5 text-center text-[11px] leading-5 text-slate-400">Questionnaire anonyme · Vos réponses servent à améliorer les activités de CHRÉTIEN FOOT.</p>
+          <p className="mt-5 text-center text-[11px] leading-5 text-slate-400">Questionnaire anonyme · Votre avis contribuera à améliorer les activités de CHRÉTIEN FOOT.</p>
         </div>
       </section>
     </div>
