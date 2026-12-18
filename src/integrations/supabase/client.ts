@@ -1,8 +1,9 @@
 import { createClient } from "@neon/neon-js/supabase";
 import type { Database } from "./types";
 
-const authUrl = import.meta.env["VITE_NEON_AUTH_URL"] || process.env["NEON_AUTH_URL"];
-const dataApiUrl = import.meta.env["VITE_NEON_DATA_API_URL"] || process.env["NEON_DATA_API_URL"];
+const serverEnv = typeof process !== "undefined" ? process.env : undefined;
+const authUrl = import.meta.env["VITE_NEON_AUTH_URL"] || serverEnv?.["NEON_AUTH_URL"];
+const dataApiUrl = import.meta.env["VITE_NEON_DATA_API_URL"] || serverEnv?.["NEON_DATA_API_URL"];
 
 function createNeonClient() {
   if (!authUrl || !dataApiUrl) {
