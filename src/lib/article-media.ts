@@ -17,7 +17,7 @@ export const launchGallery: ArticleImage[] = [
   { id: "launch-photo-7", imageUrl: fieldPhoto7, imagePath: null, altText: "Activité de la mission Chrétien Foot", caption: "La mission se vit aussi en dehors du terrain.", sortOrder: 7 },
 ];
 
-export function resolveArticleCoverImage(article: Article) {
+// Preserve every custom editorial cover; replace only the generic generated placeholders.\nexport function resolveArticleCoverImage(article: Article) {
   const current = article.coverImage;
   if (current && !["/images/og-chretien-foot.svg", "/images/og-yakro-tour-2027.svg", "/images/image-unavailable.svg"].includes(current)) {
     return current;
