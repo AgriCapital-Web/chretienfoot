@@ -1,5 +1,5 @@
 import { createPublicClient } from "@/integrations/supabase/client.server";
-import type { Database, Tables } from "@/integrations/supabase/types";
+import type { Tables } from "@/integrations/supabase/types";
 import type { Article, ArticleImage } from "./articles";
 
 export type ArticleRow = Tables<"articles"> & {
