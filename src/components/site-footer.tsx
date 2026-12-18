@@ -27,16 +27,16 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="section-shell grid grid-cols-1 gap-3 py-5 text-xs text-muted-foreground sm:grid-cols-[1fr_auto] sm:items-center">
+        <div className="section-shell flex flex-col items-center gap-3 py-5 text-center text-xs text-muted-foreground">
           <p>© CHRÉTIEN FOOT — Ensemble, les âmes reviendront à Jésus-Christ.</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:justify-end">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link to="/confidentialite" className="hover:text-primary">Confidentialité</Link>
             <Link to="/admin/connexion" className="hover:text-primary">Administration</Link>
-            <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
-              Développé par
-              <span className="font-extrabold tracking-tight"><span className="text-[#142b4a]">InovDigit</span><span className="text-[#e6a52d]">_Studio</span></span>
-            </span>
           </div>
+          <span className="inline-flex items-center justify-center gap-1.5 normal-case tracking-normal text-center">
+            Développé par
+            <span className="font-extrabold tracking-tight"><span className="text-[#142b4a]">InovDigit</span><span className="text-[#e6a52d]">_Studio</span></span>
+          </span>
         </div>
       </div>
     </footer>
