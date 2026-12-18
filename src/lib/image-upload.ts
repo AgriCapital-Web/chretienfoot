@@ -1,4 +1,4 @@
-import { createReportageUploadUrl } from "./storage.functions";
+import { saveReportageImage } from "./storage.functions";
 
 async function compressImage(file: File) {
   const source = URL.createObjectURL(file);
@@ -27,16 +27,13 @@ export async function uploadReportageImage(file: File) {
   }
   if (file.size > 8 * 1024 * 1024) throw new Error("Cette image dépasse 8 Mo.");
   const blob = await compressImage(file);
-  const upload = await createReportageUploadUrl({ data: { contentType: "image/webp" } });
-  const response = await fetch(upload.url, {
-    method: "PUT",
-    headers: upload.headers,
-    body: blob,
+  if (blob.size > 350000) throw new Error("Choisissez une image moins détaillée : sa version optimisée dépasse 350 Ko.");
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Image illisible"));
+    reader.onerror = () => reject(new Error("Image illisible"));
+    reader.readAsDataURL(blob);
   });
-  if (!response.ok) throw new Error("L’image n’a pas pu être envoyée. Réessayez.");
-  return {
-    path: upload.key,
-    url: upload.publicUrl,
-    preview: URL.createObjectURL(blob),
-  };
+  const upload = await saveReportageImage({ data: { dataUrl } });
+  return { path: upload.path, preview: URL.createObjectURL(blob) };
 }

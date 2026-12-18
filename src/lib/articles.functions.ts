@@ -1,159 +1,25 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireNeonAuth } from "@/integrations/supabase/auth-middleware";
 import { articleInputSchema } from "./articles";
-import type { createNeonServerClient } from "@/integrations/supabase/client.server";
-
-type Client = ReturnType<typeof createNeonServerClient>;
-
-async function assertAdmin(client: Client, userId: string) {
-  const { data, error } = await client.rpc("has_role", { _user_id: userId, _role: "admin" });
-  if (error || data !== true) throw new Error("Accès réservé à l’administrateur");
-}
-
-export const getPublishedArticles = createServerFn({ method: "GET" }).handler(async () => {
-  const { createPublicClient, mapArticleRows } = await import("./articles.server");
-  const client = createPublicClient();
-  const { data, error } = await client.from("articles")
-    .select("*, article_images(*)")
-    .eq("status", "published")
-    .lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false })
-    .order("id")
-    .limit(30);
-  if (error) throw new Error("Les reportages ne peuvent pas être chargés");
-  return mapArticleRows(data);
+export const getPublishedArticles = createServerFn({method:"GET"}).handler(async()=>{
+  const {readArticles}=await import("./articles.server");return readArticles(false);
 });
-
-export const getPublishedArticle = createServerFn({ method: "GET" })
-  .inputValidator((value) => z.object({ slug: z.string().trim().min(3).max(180) }).parse(value))
-  .handler(async ({ data }) => {
-    const { createPublicClient, mapArticleRows } = await import("./articles.server");
-    const client = createPublicClient();
-    const { data: row, error } = await client.from("articles")
-      .select("*, article_images(*)")
-      .eq("slug", data.slug)
-      .eq("status", "published")
-      .lte("published_at", new Date().toISOString())
-      .maybeSingle();
-    if (error) throw new Error("Le reportage ne peut pas être chargé");
-    if (!row) return null;
-    return (await mapArticleRows([row]))[0] ?? null;
-  });
-
-export const getAdminArticles = createServerFn({ method: "GET" })
-  .middleware([requireNeonAuth])
-  .handler(async ({ context }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data, error } = await context.supabase.from("articles")
-      .select("*, article_images(*)")
-      .order("updated_at", { ascending: false })
-      .order("id")
-      .limit(100);
-    if (error) throw new Error("Les contenus ne peuvent pas être chargés");
-    const { mapArticleRows } = await import("./articles.server");
-    return mapArticleRows(data);
-  });
-
-export const getAdminArticle = createServerFn({ method: "GET" })
-  .inputValidator((value) => z.object({ id: z.string().uuid() }).parse(value))
-  .middleware([requireNeonAuth])
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data: row, error } = await context.supabase.from("articles")
-      .select("*, article_images(*)")
-      .eq("id", data.id)
-      .maybeSingle();
-    if (error) throw new Error("Le contenu ne peut pas être chargé");
-    if (!row) return null;
-    const { mapArticleRows } = await import("./articles.server");
-    return (await mapArticleRows([row]))[0] ?? null;
-  });
-
-export const saveArticle = createServerFn({ method: "POST" })
-  .inputValidator((value) => articleInputSchema.parse(value))
-  .middleware([requireNeonAuth])
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const previous = data.id
-      ? await context.supabase.from("articles")
-          .select("cover_image_path, article_images(image_path)")
-          .eq("id", data.id).single()
-      : null;
-    const values = {
-      slug: data.slug,
-      title: data.title,
-      excerpt: data.excerpt,
-      body: data.body,
-      category: data.category,
-      location: data.location,
-      author_name: data.authorName,
-      cover_image_url: data.coverImageUrl,
-      cover_image_path: data.coverImagePath,
-      cover_alt: data.coverAlt,
-      seo_title: data.seoTitle,
-      seo_description: data.seoDescription,
-      og_image_url: data.ogImageUrl,
-      status: data.status,
-      is_featured: data.isFeatured,
-      published_at: data.publishedAt,
-      updated_at: new Date().toISOString(),
-    };
-    const result = data.id
-      ? await context.supabase.from("articles").update(values).eq("id", data.id).select("id, slug").single()
-      : await context.supabase.from("articles").insert({ ...values, created_by: context.userId }).select("id, slug").single();
-    if (result.error || !result.data) {
-      throw new Error(result.error?.code === "23505"
-        ? "Cette adresse d’article existe déjà. Modifiez le titre."
-        : "L’article n’a pas pu être enregistré");
-    }
-
-    const articleId = result.data.id;
-    if (data.isFeatured) {
-      const { error } = await context.supabase.from("articles")
-        .update({ is_featured: false }).neq("id", articleId).eq("is_featured", true);
-      if (error) throw new Error("La mise en avant n’a pas pu être actualisée");
-    }
-    if (data.id) {
-      const { error } = await context.supabase.from("article_images").delete().eq("article_id", articleId);
-      if (error) throw new Error("La galerie n’a pas pu être mise à jour");
-    }
-    if (data.images.length) {
-      const { error } = await context.supabase.from("article_images").insert(data.images.map((image, index) => ({
-        article_id: articleId,
-        image_url: image.imageUrl,
-        image_path: image.imagePath,
-        alt_text: image.altText,
-        caption: image.caption,
-        sort_order: index,
-      })));
-      if (error) throw new Error("La galerie n’a pas pu être enregistrée");
-    }
-    if (previous?.data) {
-      const retained = new Set([data.coverImagePath, ...data.images.map((image) => image.imagePath)].filter((path): path is string => Boolean(path)));
-      const obsolete = [previous.data.cover_image_path, ...previous.data.article_images.map((image) => image.image_path)]
-        .filter((path): path is string => Boolean(path) && !retained.has(path as string));
-      const { deleteReportageObjects } = await import("./storage.server");
-      await deleteReportageObjects(obsolete);
-    }
-    return { id: articleId, slug: result.data.slug };
-  });
-
-export const deleteArticle = createServerFn({ method: "POST" })
-  .inputValidator((value) => z.object({ id: z.string().uuid() }).parse(value))
-  .middleware([requireNeonAuth])
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data: article, error: readError } = await context.supabase.from("articles")
-      .select("cover_image_path, article_images(image_path)")
-      .eq("id", data.id)
-      .single();
-    if (readError || !article) throw new Error("L’article est introuvable");
-    const { error } = await context.supabase.from("articles").delete().eq("id", data.id);
-    if (error) throw new Error("L’article n’a pas pu être supprimé");
-    const paths = [article.cover_image_path, ...article.article_images.map((image) => image.image_path)]
-      .filter((path): path is string => Boolean(path));
-    const { deleteReportageObjects } = await import("./storage.server");
-    await deleteReportageObjects(paths);
-    return { ok: true };
-  });
+export const getPublishedArticle = createServerFn({method:"GET"}).inputValidator((value)=>z.object({slug:z.string().min(3).max(180)}).parse(value)).handler(async({data})=>{
+  const {readArticles}=await import("./articles.server");return (await readArticles(false,data))[0]??null;
+});
+export const getAdminArticles = createServerFn({method:"GET"}).handler(async()=>{
+  const {requireAdmin}=await import("./admin-auth.server");await requireAdmin();
+  const {readArticles}=await import("./articles.server");return readArticles(true);
+});
+export const getAdminArticle = createServerFn({method:"GET"}).inputValidator((value)=>z.object({id:z.string().uuid()}).parse(value)).handler(async({data})=>{
+  const {requireAdmin}=await import("./admin-auth.server");await requireAdmin();
+  const {readArticles}=await import("./articles.server");return (await readArticles(true,data))[0]??null;
+});
+export const saveArticle = createServerFn({method:"POST"}).inputValidator((value)=>articleInputSchema.parse(value)).handler(async({data})=>{
+  const {requireAdmin}=await import("./admin-auth.server");const userId=await requireAdmin();
+  const {saveArticleRecord}=await import("./articles.server");return saveArticleRecord(data,userId);
+});
+export const deleteArticle = createServerFn({method:"POST"}).inputValidator((value)=>z.object({id:z.string().uuid()}).parse(value)).handler(async({data})=>{
+  const {requireAdmin}=await import("./admin-auth.server");await requireAdmin();
+  const {neonBatch}=await import("./neon.server");await neonBatch([{query:"delete from public.article_images where article_id=$1",params:[data.id]},{query:"delete from public.articles where id=$1",params:[data.id]}]);return {ok:true};
+});

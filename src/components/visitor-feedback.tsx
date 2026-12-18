@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, HeartHandshake, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
 import { submitVisitorFeedback } from "@/lib/visitor-feedback.functions";
 
 type Answers = Record<string, string | string[]>;
@@ -45,10 +46,9 @@ export function VisitorFeedback() {
   const [suggestion, setSuggestion] = useState("");
   const [complete, setComplete] = useState(false);
   const [saving, setSaving] = useState(false);
-  const questions = useMemo(
-    () => questionsFor(typeof answers["relationship"] === "string" ? answers["relationship"] : undefined),
-    [answers["relationship"]],
-  );
+  const submitFeedback = useServerFn(submitVisitorFeedback);
+  const relationship = answers["relationship"];
+  const questions = questionsFor(typeof relationship === "string" ? relationship : undefined);
   const lastStep = questions.length;
   const isSuggestion = step === lastStep;
   const current = questions[Math.min(step, questions.length - 1)];
@@ -94,7 +94,8 @@ export function VisitorFeedback() {
     }
     if (current.multiple) {
       setAnswers((previous) => {
-        const existing = Array.isArray(previous[current.key]) ? previous[current.key] as string[] : [];
+        const value = previous[current.key];
+        const existing = Array.isArray(value) ? value : [];
         return { ...previous, [current.key]: existing.includes(value) ? existing.filter((item) => item !== value) : [...existing, value] };
       });
     } else {
@@ -113,7 +114,7 @@ export function VisitorFeedback() {
           : "visitor";
     setSaving(true);
     try {
-      const result = await submitVisitorFeedback({
+      const result = await submitFeedback({
         data: {
           visitorType,
           responses: answers,

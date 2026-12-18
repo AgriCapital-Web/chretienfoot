@@ -1,7 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireNeonAuth } from "@/integrations/supabase/auth-middleware";
-
 export const contactInputSchema = z.object({
   name: z.string().trim().min(2, "Indiquez votre nom").max(100),
   email: z.string().trim().email("Indiquez une adresse e-mail valide").max(255),
@@ -11,42 +9,18 @@ export const contactInputSchema = z.object({
   trap: z.string().max(100),
 });
 
-export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((value) => contactInputSchema.parse(value))
-  .handler(async ({ data }) => {
-    if (data.trap) return { ok: true };
-    const id = crypto.randomUUID();
-    const { createPublicClient } = await import("@/integrations/supabase/client.server");
-    const client = createPublicClient();
-    const { error } = await client.from("contact_submissions").insert({
-      id,
-      name: data.name,
-      email: data.email,
-      organisation: data.organisation,
-      subject: data.subject,
-      message: data.message,
-    });
-    if (error) return { ok: false, message: "Votre message n’a pas pu être enregistré. Réessayez ou contactez-nous par téléphone." };
-    return { ok: true };
-  });
-
-export const getContactMessages = createServerFn({ method: "GET" })
-  .middleware([requireNeonAuth])
-  .handler(async ({ context }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    if (isAdmin !== true) throw new Error("Accès réservé à l’administrateur");
-    const { data, error } = await context.supabase.from("contact_submissions").select("*").order("created_at", { ascending: false }).order("id").limit(200);
-    if (error) throw new Error("Les messages ne peuvent pas être chargés");
-    return data;
-  });
-
-export const updateContactStatus = createServerFn({ method: "POST" })
-  .inputValidator((value) => z.object({ id: z.string().uuid(), status: z.enum(["new", "read", "archived"]) }).parse(value))
-  .middleware([requireNeonAuth])
-  .handler(async ({ context, data }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    if (isAdmin !== true) throw new Error("Accès réservé à l’administrateur");
-    const { error } = await context.supabase.from("contact_submissions").update({ status: data.status }).eq("id", data.id);
-    if (error) throw new Error("Le statut n’a pas pu être modifié");
-    return { ok: true };
-  });
+export const submitContact = createServerFn({method:"POST"}).inputValidator((value)=>contactInputSchema.parse(value)).handler(async({data})=>{
+  if(data.trap)return {ok:true};
+  const {neonExecute}=await import("./neon.server");
+  try {await neonExecute("insert into public.contact_submissions(name,email,organisation,subject,message) values($1,$2,$3,$4,$5)",[data.name,data.email,data.organisation,data.subject,data.message]);return {ok:true};}
+  catch {return {ok:false,message:"Votre message n’a pas pu être enregistré. Réessayez ou contactez-nous par téléphone."};}
+});
+const messageSchema=z.object({id:z.string(),name:z.string(),email:z.string(),organisation:z.string(),subject:z.string(),message:z.string(),status:z.enum(["new","read","archived"]),created_at:z.string()});
+export const getContactMessages=createServerFn({method:"GET"}).handler(async()=>{
+  const {requireAdmin}=await import("./admin-auth.server");await requireAdmin();
+  const {neonQuery}=await import("./neon.server");return (await neonQuery("select * from public.contact_submissions order by created_at desc,id limit 100")).map((row)=>messageSchema.parse(row));
+});
+export const updateContactStatus=createServerFn({method:"POST"}).inputValidator((value)=>z.object({id:z.string().uuid(),status:z.enum(["new","read","archived"])}).parse(value)).handler(async({data})=>{
+  const {requireAdmin}=await import("./admin-auth.server");await requireAdmin();
+  const {neonExecute}=await import("./neon.server");await neonExecute("update public.contact_submissions set status=$1 where id=$2",[data.status,data.id]);return {ok:true};
+});
