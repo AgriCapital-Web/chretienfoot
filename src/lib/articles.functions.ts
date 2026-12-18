@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { articleInputSchema } from "./articles";
-import { createNeonServerClient } from "@/integrations/supabase/client.server";
+import type { createNeonServerClient } from "@/integrations/supabase/client.server";
 
 type Client = ReturnType<typeof createNeonServerClient>;
 
