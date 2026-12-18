@@ -29,6 +29,6 @@ const csrfMiddleware = createCsrfMiddleware({
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
 // The client middleware attaches the Neon Auth bearer token required by protected server functions.
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: [attachNeonAuth],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));
